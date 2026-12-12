@@ -1,0 +1,27 @@
+name: Python checks
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: checks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run exact finite arithmetic checks
+        run: |
+          python3 -B chambers.py --extended
+          python3 -B rounded.py --extended
+          python3 -B speyer.py --extended

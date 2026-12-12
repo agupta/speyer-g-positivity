@@ -1,0 +1,4 @@
+This repository uses two licenses:
+
+- The manuscript and PDF (`paper/`, `speyer-g-positivity.pdf`) are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+- The Lean 4 formalization, Python verification scripts and build scripts (`lean/`, `checks/`, `Makefile`, `.github/`) are licensed under the Apache License, Version 2.0 (see `lean/LICENSE`): https://www.apache.org/licenses/LICENSE-2.0

@@ -1,0 +1,2467 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,inner=1.28in,outer=1.28in,top=1.10in,bottom=1.10in,headheight=14pt,headsep=20pt]{geometry}
+\usepackage{mathtools,amssymb,mathrsfs}
+\usepackage{microtype,enumitem}
+\usepackage{xcolor,tikz}
+\definecolor{deep}{HTML}{143954}
+\definecolor{accent}{HTML}{087766}
+\definecolor{warm}{HTML}{B34A28}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=accent,urlcolor=deep]{hyperref}
+\hypersetup{pdfauthor={Anish Gupta}, pdftitle={Pointed chambers, Speyer's polynomial and the tropical f-vector conjecture}}
+\usepackage{aliascnt}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.15em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\theoremstyle{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+\crefname{main}{Theorem}{Theorems}
+\Crefname{main}{Theorem}{Theorems}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\D}{\mathcal D}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\BF}{\mathscr B}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\comp}{\operatorname{comp}}
+
+\begin{document}
+\title[Pointed chambers and Speyer's polynomial]{Pointed chambers, Speyer's polynomial\\ and the tropical \texorpdfstring{$f$}{f}-vector conjecture}
+\author{Anish Gupta}
+\date{December 12, 2026}
+\subjclass[2020]{05B35, 14T15, 52B45, 14C17}
+\keywords{Tropical linear spaces, matroid subdivisions, Bergman fans,
+Grothendieck weights, tropical Morse theory}
+\begin{abstract}
+We prove coefficientwise nonnegativity of Speyer's $g$-polynomial
+for every matroid. This gives the conjectured sharp bounds on
+the face numbers of tropical linear spaces, together with the
+same bounds for the interior cells of all matroid subdivisions
+of a hypersimplex. We also prove that the difference of the
+polynomials of a connected matroid and a connected minor, each
+on at least two elements, has nonnegative coefficients after
+division by $t(1+t)$. The proof uses a polynomial on a pointed
+polyhedral section of a Bergman fan, whose cells we group by
+the maxima of a single function. At each maximum the local
+contribution is a product of indices computed in the Chow rings
+of matroid minors, and a change of variables, combined with a
+displacement of Grothendieck weights, identifies the resulting
+sum with an intersection number on the permutohedral variety.
+The argument gives a mixed inequality for any number of matroids
+in both orientations.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:gfullintro}
+
+How many pieces can a tropical linear space have? The first
+example is a tropical line with four labelled ends, which can
+have either one four-valent vertex or two trivalent vertices
+joined by an edge. The change in the number of bounded faces
+is encoded by cutting an octahedron into two square pyramids:
+the two pyramids correspond to the new vertices and their common
+square to the new edge, and all three are matroid base polytopes.
+In arbitrary dimension a similar count led Speyer to a polynomial
+invariant of matroids \cite{SpeyerTL,SpeyerK}.
+
+\subsection{The polynomial and the bounds}
+Let $M$ be a matroid on a finite set $E$ of size $n$, and write
+$B(M)\subset\rr^E$ for the convex hull of the indicator vectors
+of its bases. In a matroid subdivision $\mathcal S$ of $B(M)$
+each cell $Q$ is itself the base polytope of a matroid $M_Q$
+on $E$, and a cell is called interior if it is not contained
+in the relative boundary of $B(M)$.
+
+We use the characterization of Speyer's polynomial given in
+\cite[Theorem~9.15]{FerroniSchroeter}, following \cite{SpeyerK,FS}.
+The polynomial $g_M(t)$ is zero if $M$ has a loop or a coloop,
+and for a direct sum of $c$ series-parallel matroids it is $t^c$;
+here a series-parallel matroid is one obtained from $U_{1,2}$
+by series and parallel extensions. The remaining defining
+property is covaluativity: for every matroid subdivision,
+\begin{equation}\label{eq:gcoval}
+                   g_M(t)=\sum_{Q\ {\rm interior}} g_{M_Q}(t).
+\end{equation}
+In the example of the octahedron this identity reads
+$2t+t^2=t+t+t^2$. In general $g_M$ is multiplicative on
+direct sums and is unchanged by duality
+\cite[Proposition~9.17]{FerroniSchroeter}, and its degree is
+at most the smaller of the rank and corank
+\cite[Corollary~5.22]{Larson}. For a nonempty loopless coloopless
+matroid its linear coefficient is Crapo's beta invariant
+$\beta(M)$ \cite{Crapo,SpeyerK,FS}, as recorded in
+\cite[Proposition~5.26]{Larson}.
+
+\begin{main}\label{main:gfull}
+For every matroid $M$, the polynomial $g_M(t)$ has nonnegative
+integer coefficients.
+\end{main}
+
+We write $g_i(M)=[t^i]g_M(t)$. Speyer's conjecture on face
+numbers concerns the hypersimplex
+\[
+          \Delta(r,n)=B(U_{r,n})
+                  =\{x\in[0,1]^n:\textstyle\sum_j x_j=r\},
+                      \qquad 0<r<n .
+\]
+Let $f_i$ be the number of interior cells of dimension $n-i$
+in a matroid subdivision of this hypersimplex. Put
+\[
+       B_i(r,n)=\frac{(n-i-1)!}{(r-i)!(n-r-i)!(i-1)!}
+               \quad(1\le i\le\min(r,n-r)),
+\]
+and put $B_i(r,n)=0$ outside this range.
+
+\begin{main}\label{main:ffull}
+For every matroid subdivision of $\Delta(r,n)$ one has
+$f_i\le B_i(r,n)$ for all $i$. In fact
+\begin{equation}\label{eq:ffull}
+   \frac{\sum_i (B_i(r,n)-f_i)t^i}{t(1+t)}
+                                      \in\zz_{\ge0}[t].
+\end{equation}
+Equality in all face bounds is equivalent to equality for
+$i=1$, and holds precisely when all maximal cells are base
+polytopes of series-parallel matroids.
+\end{main}
+
+The individual bounds and the simultaneous equality criterion
+follow from \cref{main:gfull}, covaluativity, the uniform formula
+and the beta-invariant criteria of Crapo and Brylawski, whereas
+the alternating refinement \eqref{eq:ffull} also uses
+\cref{main:gminor} below.
+
+Under the duality between regular subdivisions and tropical
+linear spaces, $f_i$ counts the faces of affine dimension $i$
+that become bounded modulo the line of constants, so that their
+projective dimension is $i-1$. Thus \cref{main:ffull} gives
+the tropical $f$-vector conjecture of \cite{SpeyerTL}, including
+its simultaneous equality case. The bound is attained, for
+example, by the constructible spaces of
+\cite[Theorem~1.2]{SpeyerTL}. In \cref{sec:gfbounds} we give
+the corresponding comparison with $g_M$ for every subdivision
+of $B(M)$, including nonregular ones, when $M$ is loopless and
+coloopless and $|E|\ge2$. For tropical linear spaces we also
+bound the total number of faces in each dimension, bounded and
+unbounded together. Formula \eqref{eq:ffull} strengthens the
+individual inequalities; for example, one has
+$f_2-f_1\le B_2(r,n)-B_1(r,n)$.
+
+A finer positivity statement concerns connected minors. It
+follows from the same argument as \cref{main:gfull}, by changing
+one of the two matroids in an intersection formula.
+
+\begin{main}\label{main:gminor}
+Let $K$ be a connected minor of a connected matroid $M$,
+with $|E(K)|\ge2$. Then
+\[
+                 \frac{g_M(t)-g_K(t)}{t(1+t)}
+                              \in\zz_{\ge0}[t].
+\]
+\end{main}
+
+For example, if we take $K=U_{1,2}$, then the constant term
+of the quotient is $\beta(M)-1$, so that $g_2(M)\ge\beta(M)-1$.
+The factor $1+t$ will arise by projecting away a single
+coordinate of a Bergman fan.
+
+\subsection{The main idea}
+The proof counts bounded cells inside a pointed polyhedron.
+A cell may have a complicated link, and the polynomial it
+carries can have either sign, so some care is needed in
+organizing the sum. There are two decisions that make the
+count work.
+
+The first is to keep a characteristic polynomial at every cell.
+In a link this polynomial records the dimensions of all
+exterior powers of tangent directions, with alternating signs,
+so that a single polynomial keeps track of all the coefficient
+systems in tropical homology. The second is to group the cells
+according to where a single strictly concave function attains
+its maximum. We choose it to increase strictly along every
+nonzero recession direction, so it has no maximum on an
+unbounded cell. At a given maximum the cells assigned to it form a
+halfspace calculation in the link, whose index we express as
+an Euler characteristic of the signed Chow complex of Adiprasito
+and Bj\"orner \cite[\S\S9.3--9.4]{AB}. Their primitive Hodge
+argument concentrates its cohomology in the degrees with
+positive sign.
+
+Here is the calculation in the example above. The Bergman
+fan of $U_{2,4}$ consists of four rays, labelled $1,2,3,4$.
+At a point $x$ of this fan we take the two largest coordinates
+of $x-w$, where $w=(0,1,3,7)$, and a strict choice gives an
+open chamber. In the chamber of the origin the chosen pair is
+$\{1,2\}$, and rays 1 and 2 stay there, whereas on ray 3 the
+pair changes at distance parameter 2 and on ray 4 it changes
+at 6.
+\[
+\begin{tikzpicture}[scale=.88,baseline=(current bounding box.center),
+   every node/.style={font=\small}]
+  \draw[deep,thick,->] (0,0)--(-2,1.25) node[above]{$1$};
+  \draw[deep,thick,->] (0,0)--(-2,-1.25) node[below]{$2$};
+  \draw[accent,very thick] (0,0)--(1.4,.91);
+  \draw[accent,very thick] (0,0)--(2.5,-1.27);
+  \draw[deep,thick,->] (1.4,.91)--(2.45,1.59) node[above]{$3$};
+  \draw[deep,thick,->] (2.5,-1.27)--(3.55,-1.80) node[right]{$4$};
+  \fill[deep] (0,0)circle(2.4pt);
+  \draw[fill=white,draw=warm,thick] (1.4,.91)circle(2.4pt)
+              node[above left,inner sep=4pt]{$2\ee_3$};
+  \draw[fill=white,draw=warm,thick] (2.5,-1.27)circle(2.4pt)
+              node[below left,inner sep=4pt]{$6\ee_4$};
+  \node[deep] at (0,-.46){$0$};
+  \node[anchor=west] at (3.8,.55){\color{deep}vertex $\quad -(1-2t)$};
+  \node[anchor=west] at (3.8,-.03){\color{accent}segments $\quad 1+1$};
+  \node[anchor=west] at (3.8,-.73){total $\qquad 1+2t$};
+\end{tikzpicture}
+\]
+The drawing is schematic. The two open circles lie on chamber
+boundaries and contribute nothing, so that the bounded cells
+with open part in a chamber are the origin and the two
+highlighted segments. Their signed polynomial sum is $1+2t$,
+which is precisely $t^2g_{U_{2,4}}(1/t)$, and the change of
+basis in \cref{lem:localindex} writes this sum as $(1+t)+t$.
+
+For a connected matroid $M$ on at least two elements, the
+chambers are translates of the vertex normal cones of
+$B(M^\perp)$, where $\perp$ denotes matroid duality. The reason
+these particular cones work comes from the $K$-theory of the
+permutohedral variety. The Chow formula of Berget, Eur, Spink
+and Tseng \cite{BEST} and Fink, Shaw and Speyer \cite{FSS}
+separates into a factor from the dual base polytope and one
+from the Bergman fan. A change of variables makes the first
+an inverse line bundle, while the second becomes the class
+whose Grothendieck weights are exactly the characteristic
+polynomials used above. Wang's product rule
+\cite[Theorem~1.2]{WangK} now performs the count; we give
+a direct proof on the braid fan.
+
+We prove the local and global statements in
+\cref{sec:gmorse,sec:gnegative}. The global formula allows
+any full-dimensional lattice generalized permutohedron as the
+first factor, and its faces occur with their numbers of relative
+interior lattice points. In \cref{sec:gproducts} the same
+argument applies to a product of independently displaced
+matroid classes in either orientation, where we also give
+a sufficient condition and an explicit sign in the presence
+of lineality. The connected-minor inequality is proved in
+\cref{sec:gmonotone}, and the consequences for subdivisions
+and their face numbers are drawn in \cref{sec:gfbounds}.
+In \cref{sec:rounded} we study inclusions
+of polytopes by moving their supporting hyperplanes one integer
+level at a time. Near a lattice polytope the chamber argument
+tolerates rounding, even when that polytope has smaller
+dimension. Over $\mathbb C$, unitary local systems on generic
+intersections give a further monotonicity theorem, and a Fano
+plane calculation explains why such an extension to arbitrary
+real support values requires care.
+Appendix~\ref{app:gchowlocal} proves the local positivity lemma
+using ordinary matroid Chow rings.
+
+\subsection{Earlier results}
+Speyer proved nonnegativity for matroids representable in
+characteristic zero by Kawamata--Viehweg vanishing
+\cite[Proposition~3.3]{SpeyerK}, and Fink and Speyer developed
+the invariant for arbitrary matroids \cite{FS}. For rank $r$
+the coefficient $g_r$ is the $\omega$-invariant of \cite{FSS},
+whose nonnegativity was proved by Berget and Fink
+\cite[Theorem~E]{BF} and by Eur, Fink and Larson
+\cite[Corollary~1.2]{EFL}. The revised preprint of Fink, Shaw
+and Speyer \cite[Theorem~1.5]{FSS} gives a reduction to this
+endpoint when every contraction by a proper flat is connected;
+the issue with disconnected contractions is illustrated in
+\cite[Example~4.2]{FSS}.
+
+Other results use path formulas for Schubert matroids
+\cite[Theorems~3.3--3.4]{Ferroni}, valuation formulas for sparse
+paving matroids \cite[\S9.2]{FerroniSchroeter}, and more recent
+arguments for connected paving matroids
+\cite[Theorem~1.4]{WangP} and split matroids
+\cite[Theorem~1.1]{GX}. Wang \cite[Appendix~A]{WangG} uses
+bounded-cell Euler characteristics to recover the sign for
+a negative ample twist. In the present argument the weights
+vary from cell to cell, and a local halfspace calculation
+determines the signs of all coefficients. The halfspace theorem
+of \cite[Theorem~9.1]{AB} gives a tropical interpretation of
+the local multiplicities, although our proofs of Theorems~A--C
+are independent of the tropical Deligne comparison in
+\cite[Lemma~9.3]{AB}.
+
+Finally, a few conventions. We write $r_M(S)$ for the rank of
+a subset, $\rk M$ for the total rank and $\cl_M$ for closure.
+All ground sets are finite,
+and empty matroids contribute $1$ to a product of
+$g$-polynomials. Unless specified otherwise, the ground sets
+in the geometric calculations are nonempty.
+
+\subsection*{Formalization}
+An accompanying conditional Lean~4 (\texttt{v4.28.0}) formalization
+on top of Mathlib accompanies the source distribution. It contains no
+\texttt{sorry} or custom \texttt{axiom} declarations and depends only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The formalization proves unconditionally from Mathlib the connected-minor
+chain, the flat-interval incidence identities of Lemma~\ref{lem:Chowb},
+the strict submodularity polarization, the signed Chow complex and
+primitive Hodge concentration of Appendix~\ref{app:gchowlocal}, the
+pointed-chamber grouping of Theorem~\ref{thm:chamber}, and the deductions
+of Theorems~A, B and~C (including the alternating refinement, simultaneous
+series-parallel equality and total-face Vandermonde bound). The three
+external classical inputs not yet built in Mathlib---the K\"ahler package
+and Hilbert dimensions for matroid Chow rings, the specialized toric
+chamber-bridge and graph-lift identities, and the subdivision covaluation
+and series-parallel axioms---are supplied explicitly as Lean structure
+hypotheses rather than proved inside the repository; instantiating them
+for Speyer's invariant remains open.
+
+\subsection*{Note on AI assistance}
+The proof strategy, the manuscript, the computational verification
+scripts and the accompanying conditional Lean~4 formalization were
+largely generated by large language models under the author's problem
+selection, direction and verification workflow. The Lean~4 kernel checks
+the new combinatorial, incidence-algebra, signed-complex, chamber and
+face-bound arguments modulo the three explicit classical interfaces
+described above; independent computations check small ranks and selected
+examples, and neither the classical foundations nor the geometric
+arguments of Section~\ref{sec:rounded} have been formalized in Lean or
+checked by hand line by line. Independent mathematical scrutiny of the
+proofs, external dependencies and Lean interfaces is welcome.
+
+\section{A polynomial on a pointed chamber}\label{sec:gmorse}
+
+We begin with the local statement: a signed count of the bounded
+cells cut out of a Bergman fan by a pointed polyhedron, in which
+each cell carries a polynomial.
+
+Let $E$ be a nonempty finite set, $n=|E|$ and
+$V=\rr^E/\rr\one$. Let $A$ be a loopless matroid of rank $r$
+on $E$, and set $m=r-1$. Its Bergman fan $\BF(A)\subset V$ consists
+of the vectors $x$ such that the minimum on each circuit occurs
+at least twice or, equivalently, such that the matroid $\gr_x A$
+of bases of maximum $x$-weight has no loops. We use
+the fine subdivision by chains of nonempty proper flats, in which
+an open $b$-cone has $b+1$ successive blocks, in order of
+decreasing coordinate, and the matroid $\gr_x A$ is the direct
+sum of the corresponding successive minors.
+
+For any matroid $K$ put
+\begin{equation}\label{eq:localQ}
+   Q_K(t)=t^{\rk K}\,\chi_K^{\rm char}\big((1+t)/t\big),
+   \qquad
+   \chi_K^{\rm char}(z)=\sum_{S\subseteq E(K)}
+                           (-1)^{|S|}z^{\rk K-r_K(S)} ,
+\end{equation}
+where $E(K)$ is its ground set. The polynomial $Q_K$ is multiplicative
+for direct sums. It vanishes for a matroid with a loop and
+has degree at most $\rk K-1$ for a nonempty loopless matroid.
+For a rank-one loopless matroid it is $1$.
+
+Consider a pointed polyhedron $P'$ of full dimension in an affine
+subspace $H\subseteq V$ of codimension $f$. We assume that $H$ is
+transverse to the cones of $\BF(A)$ it meets, meaning that their
+linear spans and the direction space of $H$ sum to $V$.
+In $H$ we use the subdivision of $P'\cap\BF(A)$ by the faces of
+$P'$ and the cones of the fine fan, and define
+\begin{equation}\label{eq:chamber}
+   \mathcal I_A(P';t)=
+    \sum_{\substack{\sigma\ \text{bounded}\\
+                    \sigma^\circ\subset (P')^\circ}}
+                  (-1)^{m-f-\dim\sigma} Q_{\gr_{x_\sigma} A}(t).
+\end{equation}
+Here the superscript $\circ$ indicates relative interior, and
+$x_\sigma$ is any point of $\sigma^\circ$. All sums over cells
+use nonempty cells.
+
+\begin{theorem}\label{thm:chamber}
+The polynomial $\mathcal I_A(P';t)$ has nonnegative integer
+coefficients. More precisely, it is a sum of terms
+$t^p(1+t)^{h-p}$ with nonnegative integer multiplicities, where
+$0\le p\le h\le m-f$.
+\end{theorem}
+
+The mechanism of the proof can already be seen on a tropical
+line. At a vertex of valence $l$ the rank-two factor in
+\eqref{eq:localQ} contributes $1-(l-2)t$, while on each open
+edge the weight is $1$. If $a$ edges point down from this
+vertex for a generic height, then its contribution in dimension
+one is $a-1+(l-2)t$, and the two nonnegative integers $a-1$ and
+$l-a-1$ are the multiplicities of $1+t$ and $t$, respectively.
+In higher dimensions the multiplicities arise from the signed
+Chow complex. Before turning to the proof, we explain the
+relation with tropical homology.
+
+\subsection{The local index}
+For a loopless matroid $K$ of rank $h+1$ let $\Sigma=\BF(K)$
+be its fine Bergman fan. For a cone $\tau$ of $\Sigma$ let
+\[
+   \FF_p(\tau)=
+     \sum_{\gamma\supseteq\tau}\bigwedge^p\Span_\rr(\gamma)
+      \ \subseteq\ \bigwedge^p(\rr^{E(K)}/\rr\one).
+\]
+These are the multitangent spaces, which come with the natural
+inclusions from a cone to any of its faces. We write
+$K_\tau=\gr_y K$ for $y\in\tau^\circ$.
+
+\begin{lemma}\label{lem:multiweight}
+One has
+\[
+         Q_{K_\tau}(t)=
+               \sum_{p=0}^{h}(-1)^p
+                    t^p(1+t)^{h-p}\dim\FF_p(\tau).
+\]
+\end{lemma}
+\begin{proof}
+The support of the tangent fan at $y$ is the Bergman fan of
+$K_\tau$. Indeed, maximization at $y+\epsilon v$ for small positive
+$\epsilon$ first maximizes at $y$ and then at $v$ among the
+maximizers. Since the tangent cones span the same spaces as the
+cones containing $\tau$, it follows that $\FF_p(\tau)$ is the
+multitangent space at the origin of $\BF(K_\tau)$.
+
+For a loopless matroid $L$ of rank $a$, the multitangent spaces
+of the affine Bergman fan at zero are dual to the graded pieces
+of the Orlik--Solomon algebra \cite[Theorem~3]{Zharkov}, and
+extending the full-flat ray in that convention to the whole
+constant line preserves all the exterior spans. By the
+no-broken-circuit basis theorem and Whitney's broken-circuit
+formula, the dimension polynomial is
+\[
+     \sum_{I\ {\rm nbc\ in}\ L} u^{|I|}
+         =(-u)^a \chi_L^{\rm char}(-1/u).
+\]
+Equivalently, one may first simplify $L$, since all coordinates
+in a parallel class agree on its Bergman fan and simplification
+preserves the characteristic polynomial. The affine fan is the
+product of the projective fan with the line of constants, so
+that, by the exterior power splitting, its dimension polynomial
+is $1+u$ times the projective one. Taking $L=K_\tau$ and
+$u=-t/(1+t)$ gives the assertion.
+\end{proof}
+
+Let $\lambda$ be linear and nonzero on each ray of $\Sigma$,
+and write $\Sigma^+_\lambda$ for the cones all of whose rays have
+positive $\lambda$, including the zero cone. The chain complex
+$K_{p,\bullet}(\Sigma,\lambda)$ in \cite[\S9]{AB} has terms
+\[
+    K_{p,q}=\bigoplus_{\substack{\tau\in\Sigma^+_\lambda\\
+                               \dim\tau=q}}\FF_p(\tau),
+\]
+with incidence boundary and the inclusions above, the zero cone
+being in degree zero. For $h=0$ this means just a single copy of
+$\rr$ at $(p,q)=(0,0)$.
+
+\begin{lemma}[Local positivity]\label{lem:localindex}
+For every such $K$ and $\lambda$ there exist
+$b_0,\ldots,b_h\in\zz_{\ge0}$ such that
+\begin{equation}\label{eq:localindex}
+  \sum_{\tau\in\Sigma^+_\lambda}(-1)^{h-\dim\tau}Q_{K_\tau}(t)
+    =\sum_{p=0}^h b_p\,t^p(1+t)^{h-p}.
+\end{equation}
+\end{lemma}
+
+We prove the lemma in Appendix~\ref{app:gchowlocal} by a change
+of basis, followed by the signed complex and primitive Hodge
+argument of Adiprasito and Bj\"orner \cite[\S\S9.3--9.4]{AB}.
+
+\begin{remark}
+Over $\rr$ these multiplicities also count tropical halfspace
+homology. Indeed \cref{lem:multiweight} gives
+$b_p=(-1)^{h-p}\sum_q(-1)^q\dim K_{p,q}$, and
+by \cite[Theorem~9.1, version~10]{AB} the homology vanishes
+unless $p+q=h$, so that
+$b_p=\dim H_{h-p}(K_{p,\bullet}(\Sigma,\lambda))$.
+Only \eqref{eq:localindex} and the nonnegativity of the $b_p$
+are used below.
+\end{remark}
+
+\subsection{Grouping by the maximizing point}
+\begin{proof}[Proof of \cref{thm:chamber}]
+If $H$ is a point, transversality gives either no intersection
+or a point in an open maximal cone, whose weight is $1$.
+We therefore assume that $\dim H>0$, and follow the filtration
+by maxima in \cite[\S7.1]{AB}, keeping track of the polynomial
+at every cell.
+
+Let $\ell_1,\ldots,\ell_a$ be the affine facet slacks of $P'$
+in $H$, positive on $(P')^\circ$. By pointedness, their
+differentials span the dual of the direction space of $H$.
+For strictly positive real numbers $b_j$ set
+\[
+                   \varphi(x)=\sum_{j=1}^a b_j\log\ell_j(x)
+                        \qquad(x\in(P')^\circ).
+\]
+The Hessian is negative definite. Every bounded cell in
+\eqref{eq:chamber} has a unique maximizing point away from
+the boundary of $P'$, since $\varphi$ tends to minus infinity
+at the boundary on a bounded set. An unbounded cell meeting
+$(P')^\circ$, on the other hand, has no such maximum, since
+along any nonzero recession direction all slacks are
+nondecreasing and at least one increases strictly.
+
+We choose the $b_j$ so that at any such maximizer $x$, with
+$\sigma$ the cell containing $x$ in its relative interior,
+$d\varphi_x$ is nonzero on every ray of the quotient star of
+$\sigma$ in the section, obtained by taking the incident tangent
+cones modulo the directions of $\sigma$; it already annihilates
+the directions of $\sigma$. To see that the choice is possible,
+fix a cell of dimension $s$ and an incident ray in the quotient
+by its directions. At a specified interior point of the cell,
+vanishing on the directions of the cell and the ray imposes $s+1$
+independent linear equations on $(b_j)$, because the
+$d\ell_j/\ell_j(x)$ span the dual. As the point varies in
+dimension $s$, the incidence set has dimension at most $a-1$,
+and so its projection has measure zero, for instance by
+semialgebraic dimension. Since there are only finitely many
+cells and rays, a suitable choice exists.
+
+Fix a maximizing point $x$ and write $s=\dim\sigma$. It lies on
+an open cone of $\BF(A)$ of dimension $s+f$. In the quotient by
+the directions of $\sigma$, the incident cones in the section
+form the product
+\[
+       \Sigma_1\times\cdots\times\Sigma_{s+f+1},\qquad
+       \Sigma_j=\BF(A_j),
+\]
+where $A_j$ are the successive minors of the flag at $x$.
+Indeed, transversality identifies this quotient with the ambient
+space modulo the span of the cone containing $x$ in its relative
+interior, and the refinements of the flag are arbitrary
+refinements on the successive blocks. In particular, if the
+image of an incident cell $\eta$ in the quotient star is
+$\prod_j\tau_j$, then
+\[
+ \dim\eta=s+\sum_j\dim\tau_j,\qquad
+ Q_{\gr_{x_\eta}A}(t)=\prod_j Q_{(A_j)_{\tau_j}}(t).
+\]
+These assertions use $x\in(P')^\circ$, so that $P'$ places
+no local restriction on the refinements.
+
+The maximizer of $\eta$ is $x$ exactly when $-d\varphi_x$ is
+positive on all the rays of $\prod_j\tau_j$: necessity follows
+from the directional derivatives and the generic choice just
+made, while sufficiency follows from concavity on the entire
+cell. In particular each such cell is bounded. Since
+$\sum_j\dim\Sigma_j=m-f-s$, the total contribution of the cells
+assigned to $x$ in \eqref{eq:chamber} is the product of the left
+sides of \eqref{eq:localindex}, one per factor, with the restrictions
+of $-d\varphi_x$, and the right sides give the required expansion
+with $h=m-f-s$. Summing over the finitely many maximizing points
+proves the theorem.
+\end{proof}
+
+\section{A mixed intersection inequality}\label{sec:gnegative}
+
+We now convert the local calculation to a global one. A lattice
+generalized permutohedron $P\subset\rr^E$ is a lattice polytope
+whose edges are parallel to coordinate differences; its normal fan
+coarsens the braid fan, or equivalently it is a submodular base
+polytope \cite[\S2.7]{BEST}, \cite{Schrijver}. We take normal cones
+for \emph{minimization} and denote the normal cone at the face $G$
+by $N_G$, so that these cones lie in $V=\rr^E/\rr\one$. In
+\cref{thm:mixP} we assume $\dim P=n-1$, so that all its normal
+cones are pointed, although the class and weight formulas below
+also apply in smaller dimension.
+
+Let $X_E$ be the smooth projective toric variety of the braid
+fan over $\mathbb C$, and
+set $V_A=\SSS_A^\vee$, where $\SSS_A,\QQ_A$ denote the tautological
+classes of \cite[Definition~3.9]{BEST}. In the equivariant convention
+at a fixed point indexed by an order $z_{i_1}\ge\cdots\ge z_{i_n}$,
+the classes $\SSS_A$ and $\QQ_A$ are given by the sums of $T_j^{-1}$
+over, respectively, the greedy basis and its complement,
+where $T_j$ is the $j$th character. In the corresponding piecewise
+polynomial description of Chow classes, $V_A$ has the roots
+$z_j$ on the greedy basis and $\QQ_A$ has the roots $-z_j$
+on its complement; as usual, one can set a fixed coordinate to
+zero to normalize representatives on $V$. We write
+$c_t(V_A)=\sum_i c_i(V_A)t^i$ and $c(V_A)=1+c_1(V_A)+\cdots$
+for the Chern polynomial and total Chern class of $V_A$.
+
+For $S\subseteq E$ put $s_P(S)=\min_{b\in P}b(S)$, where
+$b(S)=\sum_{j\in S}b_j$. On the cone of the order above write
+$F_k=\{i_1,\ldots,i_k\}$ and $F_0=\varnothing$, and define
+\[
+ C_P(z)=\prod_{k=1}^n(1-z_{i_k})^{s_P(F_k)-s_P(F_{k-1})},
+ \qquad \alpha(z)=-\min_j z_j,\qquad
+ R_P=\frac{C_P}{1+\alpha}.
+\]
+Here $\alpha$ represents the hyperplane class in
+\cite[Example~3.10]{BEST}, and inverses are expanded in the graded
+ring and truncated above the dimension. The expressions agree on
+shared faces, since the variables of a tied block are equal.
+The resulting ordinary classes are unchanged by translating $P$
+by a lattice vector, which adds only global factors that
+become $1$; in particular, one may always arrange that the
+exponents are nonnegative.
+
+Write $\int_A$ for integration over the Bergman cycle of $A$,
+taking the homogeneous component of degree $m$. Since we identify
+balanced weights on the complete braid fan with Chow classes on
+$X_E$ by \cite[Theorem~2.1]{FultonSturmfels}, this amounts to
+multiplying by $c_{\rm top}(\QQ_A)$ and integrating over $X_E$
+\cite[Proposition~7.4]{BEST}, \cite[Theorem~3.6]{FSS}.
+Our mixed polynomial is
+\begin{equation}\label{eq:mixP}
+                  D(A,P;t)=\int_A R_P\,c_t(V_A).
+\end{equation}
+
+\begin{theorem}\label{thm:mixP}
+For a loopless $A$ of rank $r$ and any lattice generalized
+permutohedron $P$ of dimension $n-1$ on its ground set,
+$D(A,P;t)$ has nonnegative integer coefficients. More precisely,
+for a generic translation $w\in V$ one has
+\begin{equation}\label{eq:mixsum}
+      D(A,P;t)=\sum_{G\le P}\#(G^\circ\cap\zz^E)\,
+                             \mathcal I_A(w+N_G;t).
+\end{equation}
+Here $G$ ranges over the nonempty faces, including $P$ itself.
+\end{theorem}
+
+\subsection{A change of variables}
+For an ambient $K$-class $\xi$ set
+\[
+       \chi(A,\xi)=
+       \chi\big(X_E,\lambda_{-1}(\QQ_A^\vee)\xi\big),\qquad
+       \lambda_u(W)=\sum_{p\ge0}u^p\bigwedge^p W.
+\]
+Let $\mathcal L_P$ be the globally generated line bundle of
+$P$. With our convention its character at the given fixed point
+is $T^{-b}$, where $b$ minimizes on the cone
+\cite[\S2.7]{BEST}, and the greedy rule gives
+$b_{i_k}=s_P(F_k)-s_P(F_{k-1})$.
+To pass to the character lattice
+$\Lambda=\{b\in\zz^E:b(E)=0\}$, choose $a\in\zz^E$ with
+$a(E)=s_P(E)$ and put $P'=P-a$, which changes the linearization
+by a character. For the divisor $D_F$ of the ray generated by
+$\one_F$, the coefficient of the nef divisor representing
+$\mathcal L_P$ is $-s_{P'}(F)$, so that in Wang's maximizing
+convention \cite[(2.2)]{WangG} the polytope is
+\[
+ \{q\in\Lambda_\rr:q(F)\le -s_{P'}(F)
+            \text{ for all }\varnothing\ne F\subsetneq E\}=-P'.
+\]
+In particular, a minimizing face $G$ of $P$ corresponds to the
+maximizing face $-(G-a)$ for the same cone.
+
+For any matroid $N$ put $P_N=B(N^\perp)$, the base polytope
+of the dual matroid. Taking $P=P_N$ gives
+\begin{equation}\label{eq:Ndualpoly}
+    \mathcal L_P=\det\QQ_N,\qquad C_P=c(\QQ_N).
+\end{equation}
+Indeed $s_P(S)=|S|-r_N(S)$, so the labels with exponent one are
+the complementary greedy labels of $N$.
+
+\begin{lemma}\label{lem:mixK}
+For $u=-t/(1+t)$,
+\begin{equation}\label{eq:mixK}
+  D(A,P;t)=(-1)^m(1+t)^r\,\chi\big(A,
+                \mathcal L_P^{-1}\lambda_u(V_A)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the isomorphism of \cite[Theorem~10.1]{BEST} replacing
+$T_i$ by $1+z_i$, under which the Euler characteristic on $X_E$
+is computed by integrating the transformed expression divided by
+$1-\alpha$. The class $\lambda_{-1}(\QQ_A^\vee)$ goes to
+$c_{\rm top}(\QQ_A)$, while the remaining factors go to
+\[
+      \mathcal L_P^{-1}\longmapsto C_P(-z),\qquad
+      (1+t)^r\lambda_u(V_A)\longmapsto
+                \prod_{j\in B}\big(1+t-t(1+z_j)\big)=c_{-t}(V_A),
+\]
+where $B$ is the greedy basis of $A$. In $C_P(-z)$ we mean
+algebraic substitution in the polynomial on each individual
+cone, keeping its order fixed. Reversing the sign of every
+homogeneous component of odd degree in the integrand over
+$\BF(A)$ therefore gives \eqref{eq:mixP}, and since the degree
+taken is $m$, this proves \eqref{eq:mixK}.
+\end{proof}
+
+\subsection{Grothendieck weights}
+For a cone of the braid fan, the Grothendieck weight of a class
+is its Euler characteristic restricted to the corresponding
+toric orbit closure. We will use the following two weights.
+
+First, take $u=-t/(1+t)$ and $x\in\sigma^\circ$. The weight
+at $\sigma$ of
+\[
+      (1+t)^r\lambda_u(V_A)\lambda_{-1}(\QQ_A^\vee)
+\]
+is $Q_{\gr_x A}(t)$. Up to the displayed factor $(1+t)^r$,
+this is the specialization at $v=-1$ of
+\cite[Proposition~1.8]{WangK}, also used in \cite[\S4]{WangG},
+but we give a direct derivation. By
+\cite[Propositions~5.2--5.3]{BEST}, restriction splits the
+tautological classes over the successive minors, and Euler
+characteristics multiply on the product.
+For one such minor $K$ of rank $l$ and corank $c$, the substitution
+in \cref{lem:mixK} gives
+\[
+  \int_{X_{E(K)}}\frac{c_{-t}(V_K)c_c(\QQ_K)}{1-\alpha}
+   =[w^c]\,t_K(1,0,-t,w)
+   =(-t)^l T_K(-1/t,0)=Q_K(t),
+\]
+where $t_K$ is the four-variable polynomial of
+\cite[Theorem~A]{BEST}. Indeed, the specialization is
+$(-t)^l(1+w)^c T_K(-1/t,1/(1+w))$, and the last equality
+uses $\chi_K^{\rm char}(s)=(-1)^l T_K(1-s,0)$ for the Tutte
+polynomial $T_K$. This calculation also gives zero for any
+interval with a loop, so that only cones in $\BF(A)$ contribute.
+
+Second, let $\eta$ be a cone of the braid fan and $G$ the face
+of $P$ minimized on its relative interior. The weight of
+$\mathcal L_P^{-1}$ at $\eta$ is
+\begin{equation}\label{eq:weightneg}
+                  (-1)^{\dim G}\#(G^\circ\cap\zz^E).
+\end{equation}
+To see this, note that for $j>0$ the weight of $\mathcal L_P^j$
+is the number of lattice points of $-j(G-a)$, by the toric
+section formula and nef vanishing on the orbit closure
+\cite[(2.2)]{WangG}, and reflection and integral translation
+turn this count into $\#(jG\cap\zz^E)$.
+Riemann--Roch on the smooth orbit closure makes the Euler
+characteristic a polynomial in $j$ for all integer powers,
+so evaluating at $j=-1$ by Ehrhart reciprocity gives
+\eqref{eq:weightneg} with exponent $\dim G$, even for a vertex
+or a face of dimension smaller than the orbit closure.
+
+\subsection{Bounded cells and displacement}\label{sec:displace}
+We next give a direct proof of Wang's product rule at the zero cone
+\cite[Theorem~1.2]{WangK}; the argument works for any number
+of factors, as in \cite[Theorem~3.10]{WangG}. We follow Wang's
+degeneration of the diagonal, using the roots of the braid fan
+to compute the special fiber and ordinary Euler characteristic
+to compute its coefficients.
+
+First let $\gamma$ be a nonempty polyhedron with a finite
+subdivision into pointed cells. We claim that
+\begin{equation}\label{eq:boundedchi}
+ \chi_{\rm top}(\gamma,\partial\gamma)
+   =\sum_{\substack{\delta\ \text{bounded}\\
+                     \delta^\circ\subseteq\gamma^\circ}}
+                       (-1)^{\dim\delta},
+\end{equation}
+where $\chi_{\rm top}$ denotes ordinary Euler characteristic;
+here and below, boundaries are relative to affine hulls.
+For a pointed unbounded polyhedron $Q$, choose a nonzero
+recession vector $v$ and write $Q=\{\ell_i\ge0\}$ in its
+affine hull using facet slacks. As in \cite[Lemma~7.2]{AB}, put
+\[
+ a(x)=\min_{d\ell_i(v)>0}\frac{\ell_i(x)}{d\ell_i(v)},
+ \qquad H_s(x)=x-sa(x)v\quad(0\le s\le1).
+\]
+The index set is nonempty by pointedness. All slacks stay
+nonnegative along the deformation, and at least one of those in
+the minimum vanishes at $H_1(x)$, while a boundary point with
+$a(x)>0$ stays in a facet parallel to $v$. Thus $H_s$ deforms
+both $Q$ and $\partial Q$ onto $\{a=0\}$, fixing that set, and
+in particular $\chi_{\rm top}(Q,\partial Q)=0$. For bounded $Q$
+the value is $(-1)^{\dim Q}$. Filtering $\gamma$ from its
+boundary by adjoining the remaining closed cells in increasing
+dimension now gives \eqref{eq:boundedchi}, since each step
+contributes the relative Euler characteristic of the cell modulo
+its boundary, by excision in a compatible triangulation.
+The same filtration starting from the empty set shows that
+the sum of $(-1)^{\dim F}$ over all nonempty bounded faces $F$
+of a nonempty pointed polyhedron is $1$.
+
+Fix $k\ge1$ and let $\xi_i$ be $K$-classes on $X_E$ with weights
+$g_i$ for $1\le i\le k$. Write $d=n-1$. Choose translations $v_i$
+jointly generic, meaning that each nonempty intersection
+$C=\bigcap_i(v_i+\sigma_i)$ of translated braid cones meets
+all their relative interiors simultaneously and has dimension
+$\sum_i\dim\sigma_i-(k-1)d$. Such tuples form a dense open set.
+Indeed, for each cone tuple the feasible translations form the
+image of $V\times\prod_i\sigma_i$ under
+$(p,(x_i))\mapsto(p-x_i)_i$, and it suffices to avoid the
+lower-dimensional images and the boundaries of the
+full-dimensional ones: relative interiors commute with linear
+images, and surjectivity on spans gives the dimension formula.
+We claim
+\begin{equation}\label{eq:zeroproduct}
+   \chi(X_E,\xi_1\cdots\xi_k)
+     =\sum_{\substack{(\sigma_i)\\ C\ne\varnothing,\ C\ \text{bounded}}}
+               (-1)^{\dim C}\prod_i g_i(\sigma_i).
+\end{equation}
+For real translations, take a rational tuple in the same open
+incidence chamber and then clear denominators by a common
+positive scaling. This preserves all incidences, and for
+nonempty $C$ the recession cone is $\bigcap_i\sigma_i$.
+
+\begin{proof}[Proof of \eqref{eq:zeroproduct}]
+Assume now that the $v_i$ belong to the cocharacter lattice
+$N=\zz^E/\zz\one$. In $\PP^1\times X_E^k$ take the closure of
+\[
+     (s,\lambda_{-v_1}(s)x,\ldots,\lambda_{-v_k}(s)x),
+          \qquad s\in\mathbb C^*,\quad x\in X_E ,
+\]
+where $\lambda_v$ is the one-parameter subgroup of cocharacter
+$v$. This integral family dominates the smooth curve $\PP^1$,
+hence is flat, and so the fibers at $1$ and $0$ have the same
+structure sheaf class on $X_E^k$, by pulling back the two
+linearly equivalent point divisors and pushing forward to
+$X_E^k$. The first fiber is the small diagonal.
+
+Write $Z_\sigma$ for the orbit closure of $\sigma$.
+We show that the second fiber is the reduced union of
+$\prod_i Z_{\sigma_i}$ over the vertices $C$ of the translated
+common refinement.
+
+We first check the lattices. In any order of $E$ the successive
+differences $\ee_j-\ee_{j'}$ form a basis of $\Lambda$ by
+telescoping. The dual basis in $N$ consists of the indicators
+of the nonempty proper prefixes, so every braid cone is
+unimodular. In fact the matrix with all differences as rows
+is totally unimodular: every square minor is $0$ or $\pm1$ by
+induction, as one sees by expanding along a row with at most
+one nonzero entry if there is one, while otherwise the columns
+sum to zero. Deleting one fixed coordinate identifies
+$\Lambda$ with $\zz^d$, so any independent set of differences
+extends to a lattice basis by adjoining further differences.
+
+For a nonempty $C$, choose maximal cones $\kappa_i\supseteq\sigma_i$.
+The successive differences for $\kappa_i$ vanishing on $\sigma_i$
+form a basis of its annihilator in $\Lambda$. Taken together,
+these lists have length $\sum_i(d-\dim\sigma_i)=d-\dim C$.
+They cut out the direction space of $C$ since the relative
+interiors meet, so they are independent. Extending them to a
+basis and dualizing shows that the natural map
+$N\to\bigoplus_i (N/N_{\sigma_i})$ is onto, where
+$N_\sigma=N\cap\Span\sigma$. Thus the intersection has lattice
+index one. For two cones this says $N_{\sigma_1}+N_{\sigma_2}=N$.
+
+Now work on the product of the affine charts for any maximal
+cones $\kappa_i$. The coordinates of chart $i$ are the characters
+of its successive differences. Index these roots by $a$,
+keeping occurrences in different charts distinct, and put
+$h_a=\langle a,v_i\rangle$ in chart $i$. The coordinate ring of
+the closure over the affine $s$-line on this chart is
+\[
+  \mathbb C[s,\,s^{-h_a}X^a:\text{all labels }a]
+       \ \subseteq\ \mathbb C[s^{\pm1}][\Lambda],
+\]
+by restriction to the dense torus, with $X^a$ denoting a
+character. Consider the polyhedron
+\[
+    D=\{p\in V:\langle a,p\rangle\ge h_a\ \text{for all }a\}
+       =\bigcap_i(v_i+\kappa_i).
+\]
+If it is empty, Farkas' lemma gives nonnegative integers $u_a$
+with $\sum u_a a=0$ and $\sum u_a h_a>0$, after clearing
+denominators, and then $s$ is a unit in this ring.
+
+Otherwise $D$ is pointed and, by genericity, full-dimensional.
+At a vertex $p$ take the faces $\sigma_i\le\kappa_i$ with
+$p-v_i\in\sigma_i^\circ$. Their translated intersection is the
+minimal face of $D$ at $p$, hence just $\{p\}$. The tight roots
+are precisely the lists above, so they form a basis of $\Lambda$.
+
+For any character $m$ occurring in the ring, the functional
+$\langle m,\cdot\rangle$ is bounded below on $D$, since $m$ is
+a nonnegative combination of the roots. Choose a minimizing
+vertex $p$. By the normal cone criterion, $m$ is a nonnegative
+combination of the tight roots at $p$, with integral coefficients
+by the basis property. For any monomial in the chart coordinates
+of character $m=\sum_a u_a a$, its $s$-exponent satisfies
+\[
+    -\sum_a u_a h_a\ \ge\ -\langle m,p\rangle,
+\]
+with equality exactly for support on those tight roots, and the
+basis gives precisely one such monomial. Thus the character
+space is the free $\mathbb C[s]$-module generated by
+$s^{-\langle m,p\rangle}X^m$, and only that monomial survives
+modulo $s$, while different characters remain independent.
+Conversely, a monomial supported on roots tight at any vertex
+attains the bound there and survives. Thus the ideal of the
+special fiber is generated by the squarefree monomials whose
+supports are tight at no common vertex. This gives the reduced
+union of the coordinate spaces allowing only coordinates tight
+at a common vertex. For
+$p-v_i\in\sigma_i^\circ$ the allowed coordinates in chart $i$
+are exactly those vanishing as linear forms on $\sigma_i$,
+which describes $Z_{\sigma_i}$ there. Conversely, a vertex of
+the refinement contributes an orbit product meeting this chart
+only if each $\sigma_i\le\kappa_i$, in which case it is a vertex
+of $D$. This proves the claim.
+
+Inclusion--exclusion for this union holds for structure sheaf
+classes, since on each chart the closed-cover complex in each
+monomial degree is the augmented simplex complex on the
+components supporting that monomial, or zero. An intersection of
+components is nonempty precisely when in each factor the
+corresponding cones lie in a common chart cone, and it is then
+the reduced orbit product for their componentwise joins, by the
+coordinate description. These joins give the smallest cell
+containing the chosen vertices. Indeed, joint genericity
+identifies cells with feasible tuples ordered by componentwise
+inclusion, by taking the minimal cones at a relative interior
+point, and the join tuple is feasible since its translated
+intersection contains each selected vertex.
+
+Write $c_C$ for the resulting coefficient of the orbit product
+of a cell $C$, assigning zero if it never occurs. Then
+$\sum_{F\le C}c_F=1$ for every nonempty cell, since this sums
+inclusion--exclusion over all nonempty subsets of its vertices
+and every pointed cell has a vertex. By the bounded-face sum
+above, the unique solution is $c_C=(-1)^{\dim C}$ for bounded
+$C$ and zero otherwise. Finally, multiply the diagonal identity
+by $\boxtimes_i\xi_i$ and take Euler characteristics: the
+projection formula on the diagonal and multiplicativity on each
+orbit product give \eqref{eq:zeroproduct}.
+\end{proof}
+
+\subsection{The sum over normal cones}
+\begin{proof}[Proof of \cref{thm:mixP}]
+Choose $w$ generic for the two factors with translations $0,w$,
+and impose also transversality of all translated normal cones of
+$P$ and their spans against all cones of $\BF(A)$; these are
+simultaneous open dense polyhedral conditions. For real $w$,
+the rational replacement in \cref{sec:displace} may be made
+in this same open chamber before scaling.
+
+The product rule \eqref{eq:zeroproduct} in \eqref{eq:mixK}
+sums over the nonempty bounded intersections
+\[
+                     \sigma\cap(w+\eta)
+\]
+of a cone of $\BF(A)$ with a translated braid cone. By
+genericity, each intersection has dimension
+$\dim\sigma+\dim\eta-(n-1)$ and the relative interiors meet.
+Its sign in the product rule is $(-1)$ to this dimension, and
+the two weights are those just computed.
+
+Group the terms by $G$ so that $\eta^\circ\subset N_G^\circ$.
+Within the open part of $w+N_G$, the translated braid subdivision
+is a refinement of the cell decomposition used in
+\eqref{eq:chamber}, and the first weight is constant on each open
+cell of the latter decomposition. For each such closed cell
+$\gamma$, \eqref{eq:boundedchi} gives the signed contribution of
+the bounded refining cells over $\gamma^\circ$; since $\gamma$
+is pointed, this is $(-1)^{\dim\gamma}$ for bounded $\gamma$
+and zero otherwise. Thus the refinement does not affect the sum.
+
+Finally, the affine hull $w+\Span(N_G)$ has codimension
+$f=\dim G$, so combining $(-1)^m$ in \eqref{eq:mixK} with
+\eqref{eq:weightneg} gives the factor $(-1)^{m-f}$, as in
+\eqref{eq:chamber}. This proves \eqref{eq:mixsum}, and all its
+summands have the asserted sign by \cref{thm:chamber}.
+\end{proof}
+
+\subsection{Application to Speyer's polynomial}
+We can now prove \cref{main:gfull}.
+\begin{corollary}\label{cor:fullspeyer}
+All coefficients of the $g$-polynomial of every matroid are
+nonnegative.
+\end{corollary}
+\begin{proof}
+For connected loopless coloopless $M$ of rank $r$, take $A=M$
+and $P=B(M^\perp)$. Its dimension is $n-1$ by connectedness,
+and the only faces with a relative interior lattice point are
+the vertices, each with one. The intersection formula
+\cite[Theorem~10.12]{BEST}, equivalently
+\cite[Theorem~3.8 and its proof]{FSS}, gives
+\[
+       g_i(M)=(-1)^{1+i}
+             \int_M \frac{c(\QQ_M^\vee)}{1-\alpha}\, c_{r-i}(V_M).
+\]
+Only degree $i-1$ of the fraction contributes, and in this degree
+the fraction equals $(-1)^{i-1} R_P$ in the sense of taking
+the same component on the right, by \eqref{eq:Ndualpoly}.
+The signs cancel, and we obtain
+\begin{equation}\label{eq:gD}
+                   D(M,P;t)=\sum_{i=1}^r g_i(M)t^{r-i},
+\end{equation}
+so that \cref{thm:mixP} applies. Since the $g$-polynomial is
+multiplicative on direct sums and vanishes in the presence of
+loops or coloops
+\cite[Definition~5.19 and Proposition~5.25]{Larson},
+this proves the general case, with $g_\varnothing=1$.
+\end{proof}
+
+\section{Several matroids and finite differences}\label{sec:gproducts}
+
+We now give a mixed version of the inequality, which permits
+several matroids, different variables for their Chern classes,
+and both orientations of the Bergman fan. We also give a
+condition under which a sign correction suffices when the
+polytope has smaller dimension.
+
+For matroids $A_1,\ldots,A_a$ and $B_1,\ldots,B_b$ on $E$, set
+\begin{equation}\label{eq:manyclasses}
+ \mathcal D_P(\mathbf t,\mathbf u)=
+  \int_{X_E} R_P
+    \prod_{i=1}^{a} c_{\rm top}(\QQ_{A_i})c_{t_i}(V_{A_i})
+    \prod_{j=1}^{b} c_{\rm top}(V_{B_j})c_{1+u_j}(\QQ_{B_j}).
+\end{equation}
+We use the ordinary conventions for empty products. Note that
+a loop in any $A_i$ or a coloop in any $B_j$ makes the answer
+zero.
+
+\begin{theorem}\label{thm:manyclasses}
+If $\dim P=n-1$, then $\mathcal D_P(\mathbf t,\mathbf u)$ has
+nonnegative integer coefficients.
+\end{theorem}
+
+This is a special case of a more general statement, for which
+we need some notation. For a loopless matroid $K$, denote
+by $L_K$ the subspace of $V$ of vectors constant on each
+component of $K$. Let $L_P$ be the common lineality space of
+the normal cones of $P$, equivalently the annihilator of the
+span of all differences of points of $P$. Suppose
+$A_i,B_j^\perp$ are loopless and put
+\[
+ X=\bigcap_i\BF(A_i)\ \cap\ \bigcap_j(-\BF(B_j^\perp)),
+ \qquad
+ T=L_P\cap\bigcap_i L_{A_i}\ \cap\ \bigcap_j L_{B_j^\perp},
+\]
+where the intersection of an empty family is understood to
+be $V$.
+
+\begin{theorem}\label{thm:manyclassesstrong}
+For any lattice generalized permutohedron $P$, suppose that
+there exists a linear form on $V/T$ strictly positive on
+the nonzero elements of $(L_P\cap X)/T$. Then
+$(-1)^{\dim T}\mathcal D_P(\mathbf t,\mathbf u)$ has
+nonnegative integer coefficients.
+\end{theorem}
+
+The positivity hypothesis is vacuous if $L_P\cap X=T$, so
+that in particular \cref{thm:manyclassesstrong} implies
+\cref{thm:manyclasses}. For one matroid $A$ and
+$P=P_A=B(A^\perp)$, we have $T=L_A=L_P$, and the sign in this
+case is $(-1)^{\#\comp(A)-1}$.
+
+\subsection{A product rule with several displacements}
+We begin by passing from \eqref{eq:zeroproduct} to all orbit
+closures at once. The result is the ordinary version of Wang's
+equivariant rule \cite[Theorem~3.10]{WangG}. We retain $d=n-1$
+in this section.
+
+\begin{lemma}\label{lem:manyweights}
+For $k\ge1$ let $g_1,\ldots,g_k$ be the Grothendieck weights
+of classes $\xi_1,\ldots,\xi_k$ on $X_E$. For any jointly generic
+translations $v_i\in V$ as in \cref{sec:displace} and any cone
+$\rho$, the weight of $\xi_1\cdots\xi_k$ at $\rho$ is
+\[
+    \sum_{\substack{\sigma_1,\ldots,\sigma_k\\
+      \gamma=\bigcap_i(v_i+\sigma_i)\ne\varnothing\\
+      \bigcap_i\sigma_i=\rho}}
+            (-1)^{\dim\gamma-\dim\rho}\prod_{i=1}^k g_i(\sigma_i),
+\]
+where each $\sigma_i$ runs through the braid cones. For
+$\rho=0$ the last condition means that $\gamma$ is bounded.
+The translations can moreover be chosen transverse for any specified
+finite collection of fans coarsening the respective fans or
+subfans.
+\end{lemma}
+\begin{proof}
+For $\rho=0$ this is \eqref{eq:zeroproduct}. In general put
+$L=\Span\rho$ and let $\pi\colon V\to V/L$ be the projection.
+The space $L$ consists of vectors constant on each block of
+the flag of $\rho$. Thus restriction to the blocks $B$ identifies
+the quotient lattice $N/(N\cap L)$ with
+$\bigoplus_B(\zz^B/\zz\one_B)$. Refining the order within each
+block gives the product of the block braid fans as the fan of
+$Z_\rho$. The same diagonal degeneration works on this
+product in dimension $d-\dim\rho$. Indeed, the chart
+roots lie in the direct sum of the block character lattices,
+and the same minor calculation applies after deleting one
+coordinate per block. Whenever $\sigma_i\supseteq\rho$, the
+weight of $\xi_i|_{Z_\rho}$ at $\pi\sigma_i$ is $g_i(\sigma_i)$
+since the corresponding orbit closure is $Z_{\sigma_i}$.
+
+For any such tuple of cones we have
+\[
+   \pi\Big(\bigcap_i(v_i+\sigma_i)\Big)
+       =\bigcap_i(\pi v_i+\pi\sigma_i).
+\]
+Indeed, given a common point on the right, choose one lift $x$,
+and for each $i$ write $x-v_i=y_i+\ell_i$ with
+$y_i\in\sigma_i$ and $\ell_i\in L$. Fix $u\in\rho^\circ$.
+Since $u$ is interior in $L$, every $\ell_i+au$ belongs to
+$\rho$ for all sufficiently large $a$, and thus $x+au$ is a
+simultaneous witness on the left.
+
+Suppose now that $\gamma$ is nonempty. Taking all shifts zero
+in the identity gives the recession cone of $\pi\gamma$ as
+$\pi(\bigcap_i\sigma_i)$. Since $\rho$ is a face of each
+$\sigma_i$, we have $\sigma_i\cap L=\rho$. Thus $\pi\gamma$
+is bounded exactly when $\bigcap_i\sigma_i=\rho$.
+Moreover, the recession cone of $\gamma$ contains $\rho$,
+so $\dim\pi\gamma=\dim\gamma-\dim\rho$.
+This is the expected dimension in the quotient, as one sees
+by subtracting $\dim\rho$ from each cone dimension and
+from $d$. A simultaneous relative interior point
+projects to one in the quotient, so joint genericity holds on
+every star for the same tuple. Applying \eqref{eq:zeroproduct}
+on $Z_\rho$ now gives the formula. Finally, the finitely many
+additional transversality conditions hold on a dense open set
+by the same linear image argument as in \cref{sec:displace}.
+\end{proof}
+
+\subsection{Proof of the mixed theorem}
+\begin{proof}[Proof of \cref{thm:manyclassesstrong}]
+For a loopless $K$ let
+\[
+       W_K(t)=(1+t)^{\rk K}
+            \lambda_{-t/(1+t)}(V_K)\lambda_{-1}(\QQ_K^\vee).
+\]
+We use $\mathcal L_P^{-1}$, the $W_{A_i}(t_i)$ and the pullbacks
+of $W_{B_j^\perp}(u_j)$ under the Cremona involution, which
+acts on the fan by $x\mapsto-x$. To check that these produce
+the Chern classes in \eqref{eq:manyclasses}, compose the
+substitution of \cite[Theorem~10.1]{BEST} with $z\mapsto-z$
+on each cone. For $W_A(t)$ the result is
+$(-1)^{n-\rk A}c_{\rm top}(\QQ_A)c_t(V_A)$.
+For the opposite factor, write $B=B_j$.
+Complementing the greedy basis in the reversed order gives
+\[
+   \operatorname{Crem}^* W_{B^\perp}(u)
+       =(1+u)^{n-\rk B}
+          \lambda_{-u/(1+u)}(\QQ_B)\lambda_{-1}(\SSS_B),
+\]
+and the two factors, putting the scalar with the first, become
+\[
+      \frac{c_{1+u}(\QQ_B)}{c(\QQ_B)},\qquad
+         (-1)^{\rk B}\frac{c_{\rm top}(V_B)}{c(V_B^\vee)} .
+\]
+The denominators cancel. Thus \eqref{eq:manyclasses} equals
+$(-1)^m$ times the Euler characteristic of the product, with
+\[
+                 m=d-\sum_i(n-\rk A_i)-\sum_j\rk B_j,
+\]
+and if $m<0$, the integral is zero.
+
+We now apply \cref{lem:manyweights}, translating the matroid
+fans and the normal cones of $P$ accordingly. The matroid
+weights are as in \cref{sec:gnegative}, with the indicated
+signs on the arguments of the initial matroids. We group the
+terms by the face $G$ of $P$ and use \eqref{eq:weightneg}.
+It remains to explain how the resulting alternating sum
+reduces to the calculation on a pointed polyhedron, allowing
+for $T$.
+
+Give each matroid fan the product structure of the fine fans
+of its components, together with the space of constants on
+components, after quotient by the overall constants. The braid
+subdivision refines this structure, and each initial matroid is
+constant on every open product cone. The coarser cells of the
+intersection, formed with this structure and the translated
+normal cone $N_G$, have common lineality $T$. For each such
+closed cell $\gamma$ whose open part lies over $G$, the signed
+sum of its bounded cells in the braid refinement with relative
+interiors in $\gamma^\circ$ equals
+$\chi_{\rm top}(\gamma,\partial\gamma)$ by \eqref{eq:boundedchi},
+since the refined cells are pointed. Choosing a complement of
+$T$ identifies this pair with the product of $T$ and
+$(\gamma/T,\partial(\gamma/T))$, and contracting the first
+factor preserves the ordinary relative Euler characteristic.
+Since the quotient cell is pointed, its contribution is zero
+unless $\gamma/T$ is bounded, in which case the sign is
+$(-1)^{\dim(\gamma/T)}$.
+
+Fix $G$ with $f=\dim G$. In the quotient by $T$, the section
+inside the translated normal cone has expected dimension
+$m-f-\dim T$. The image of this cone may still contain lines,
+however, and we show that it can be cut down to a pointed
+polyhedron without altering the section or introducing any
+points of the section on new facets. The recession directions
+of the cells belong to $(N_G\cap X)/T$. Take a linear form
+nonnegative on $N_G/T$ and vanishing there precisely on
+$L_P/T$, for example the sum of the facet slacks of this cone
+in its span, and add to it a small positive multiple of the
+linear form in the theorem. The sum is strictly positive on
+every nonzero element of $(N_G\cap X)/T$, as one checks on
+generators of its finitely many cones, and the same holds for
+all sufficiently small perturbations of the sum. We may
+therefore choose finitely many such forms spanning the dual
+space. On the section each of them has a finite lower bound,
+since it is bounded below on every cell, and we impose
+slightly weaker lower bounds as additional inequalities.
+This proves the assertion. An empty section, of course,
+requires no calculation.
+
+We now apply the maximizing-point construction of
+\cref{thm:chamber} to the resulting polyhedron in the quotient.
+Transversality identifies the quotient star of a cell in the
+open part with the product of the quotient stars of the
+incident matroid cells. In detail, the linear maps to the
+quotients by their respective spans and by the span of $N_G$
+are jointly onto by genericity, and the common kernel is the
+direction of the cell; quotienting by $T$ preserves this
+description. All star factors are fine Bergman fans of
+successive minors, some with sign reversed, and their weights
+multiply. The local calculation \eqref{eq:localindex}
+applies in each factor, changing the sign of the covector for
+a reversed fan. The required overall sign exponent for the
+bounded cells is $m-f-\dim T$, which agrees modulo two with
+the exponent $m+f+\dim T$ coming from the Euler characteristic,
+the weight at $G$ and the sign in the theorem. Summation with
+multiplicity $\#(G^\circ\cap\zz^E)$ proves the result.
+\end{proof}
+
+\subsection{Simplex increments}
+We record a consequence for Minkowski sums with simplices,
+which will be used in \cref{sec:gmonotone}.
+For $\varnothing\ne S\subseteq E$ set
+$\Delta_S=\conv\{\ee_i:i\in S\}$ and $\alpha_S=-\min_{i\in S}z_i$
+in ordinary Chow. We have
+\[
+          C_{\Delta_S}=1+\alpha_S,\qquad
+          \alpha_S=c_{\rm top}(\QQ_{K_S}),
+\]
+where $K_S$ has the single circuit $S$ and every other element
+is a coloop. Both identities follow by omitting the last
+label of $S$ in a decreasing order.
+\begin{corollary}\label{cor:simplex}
+If $\dim P=n-1$, then for any nonempty subsets
+$S_1,\ldots,S_l$ and nonnegative integers $k_i$, the polynomial
+\[
+            \mathcal D_{P+\sum_i k_i\Delta_{S_i}}
+                         (\mathbf t,\mathbf u)
+\]
+has nonnegative integer coefficients in the basis of products
+of ordinary monomials in $\mathbf t,\mathbf u$ and binomial
+polynomials $\prod_i\binom{k_i}{q_i}$. In particular all
+iterated forward differences in the $k_i$ have nonnegative
+coefficients as polynomials in $\mathbf t,\mathbf u$ at every
+nonnegative integral argument.
+\end{corollary}
+\begin{proof}
+Minkowski addition multiplies the classes $C_P$, so that
+expanding $\prod_i(1+\alpha_{S_i})^{k_i}$ inserts
+$q_i$ copies of $K_{S_i}$ into the first product of
+\eqref{eq:manyclasses}, with their new variables set to zero.
+The assertion now follows from
+Theorem~\ref{thm:manyclasses}.
+\end{proof}
+
+\section{Monotonicity along connected minors}\label{sec:gmonotone}
+
+The mixed form of \cref{thm:mixP} gives considerably more
+than the sign of an individual coefficient, and in this section
+we use it to prove \cref{main:gminor}. Write
+$R_N=R_{P_N}$ and
+\[
+                       Z_M(t)=t^{\rk M}g_M(1/t).
+\]
+For a matroid $A$ with loops we use the convention
+$\BF(A)=\varnothing$ and $D(A,P;t)=0$.
+
+\begin{theorem}\label{thm:minor}
+Let $M$ be connected, and let $K$ be a connected minor of $M$
+on at least two elements. Then
+\begin{equation}\label{eq:minorineq}
+                  \frac{g_M(t)-g_K(t)}{t(1+t)}\in\zz_{\ge0}[t].
+\end{equation}
+More precisely, if $N=M\setminus e$ is connected on at least
+two elements and $A=M/e$, then
+\begin{equation}\label{eq:minordiff}
+                 Z_M(t)-Z_N(t)=(1+t)D(A,P_N;t).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $E$ for the ground set of $N$ and $r$ for the common
+rank of $M,N$. We first establish
+\begin{equation}\label{eq:projectZM}
+                     Z_M(t)=\int_N R_A\,c_t(V_A).
+\end{equation}
+Projection off the coordinate $e$ induces a map
+$\pi\colon\BF(M)\to\BF(N)$ of degree one, and we recall the
+argument in order to fix the signs in the pullbacks.
+For $x\in\rr^E$ put
+\[
+           \ell(x)=\max_{C\ni e}\min_{j\in C\setminus e} x_j ,
+\]
+with $C$ ranging over circuits of $M$ containing $e$. At a
+weight $(x,y)$ on $E\sqcup\{e\}$ the element $e$ occurs in a
+maximizing basis precisely for $y\ge\ell(x)$, by the greedy
+rule. For strict inequality all maximizing bases contain $e$,
+since the optimum with $e$ has slope one in $y$ whereas the
+optimum without $e$ is constant; at equality both kinds of
+bases occur.
+
+Thus every $[x]\in\BF(N)$ lifts to $[(x,\ell(x))]\in\BF(M)$,
+while any further lift requires $[x]\in\BF(A)$, which is of
+strictly smaller dimension when nonempty. Conversely every
+point of $\BF(M)$ projects to $\BF(N)$ by the circuit
+condition. The graph of $\ell$ is integral linear over each
+braid cone, with lattice index one under projection.
+This proves the assertion on degree, so we may integrate
+pullbacks by the projection formula.
+
+Fix a retained label $j_0\in E$ and set $x_{j_0}=0$ both
+before and after projection. On $\BF(M)$ the class $\alpha$
+pulls back from $\BF(N)$ since
+$y\ge\ell(x)\ge\min_j x_j$. A maximizing basis containing $e$
+is $e$ together with a maximizing basis of $A$ at $x$, and
+hence $c(\QQ_M)$ pulls back from $c(\QQ_A)$, by the
+description in terms of the complementary labels.
+This argument applies along ties as well, since the roots in
+a tied block agree. The identity
+$c_t(V_M)c_t(\QQ_M^\vee)=1$ in ordinary Chow, and its analogue
+for $A$, then give $c_t(V_M)=\pi^*c_t(V_A)$ on $\BF(M)$;
+note that this equality of ordinary Chern polynomials allows
+for the different ranks $r$ and $r-1$. All classes indexed by
+$A$ on the right are ambient classes restricted to $\BF(N)$,
+even if $A$ has loops. The intersection formula used in
+\cref{cor:fullspeyer} now gives \eqref{eq:projectZM}.
+
+Along a decreasing order of $E$ the greedy basis of $A$ is
+obtained from that of $N$ by omitting one element $b$, namely
+the label where the prefix first spans $e$ in $M$, as
+follows by comparing the two rank functions on prefixes.
+With $z_{j_0}=0$ and the piecewise linear class $h=-z_b$ we
+therefore have in the ordinary Chow ring of $X_E$
+\[
+      R_A=R_N(1+h),\qquad c_t(V_N)=c_t(V_A)(1-th),\qquad
+      c_{\rm top}(\QQ_A)=h\,c_{\rm top}(\QQ_N).
+\]
+The top degree for $\QQ_A$ is one larger than for $\QQ_N$.
+By \cite[Proposition~7.4]{BEST}, the third equality says
+that $h\cap\BF(N)=\BF(A)$. If $A$ has a loop, its top
+quotient class vanishes and both sides are zero.
+Subtracting $Z_N$ from \eqref{eq:projectZM} gives
+\[
+      \int_N R_N c_t(V_A)\big((1+h)-(1-th)\big)
+                   =(1+t)\int_A R_N c_t(V_A),
+\]
+which proves \eqref{eq:minordiff}.
+
+For $r\ge2$, division as in \eqref{eq:minorineq} gives
+$t^{r-2}D(A,P_N;1/t)$ when $K=N$. This polynomial has
+nonnegative coefficients by \cref{thm:mixP}, since $N$ is
+connected, and $\deg D(A,P_N;t)\le r-2$ whenever it is
+nonzero. If $r=1$, then $A$ has loops and the difference
+vanishes. Contraction is treated by the duality
+$g_{M^\perp}=g_M$ \cite[Proposition~9.17]{FerroniSchroeter}.
+Finally, by the connected minor theorem of
+Brylawski and Seymour \cite[Corollary~4.3.8]{Oxley} one
+can reach $K$ by a sequence of single deletions or contractions,
+keeping every intermediate matroid connected, and summing the
+resulting inequalities proves \eqref{eq:minorineq}.
+\end{proof}
+
+\begin{corollary}\label{cor:minorsecond}
+For a connected $M$ on at least two elements,
+\[
+             g_M(t)=t+t(1+t)H_M(t),\qquad H_M\in\zz_{\ge0}[t].
+\]
+The coefficients of $H_M$ are nondecreasing under passage from
+a connected minor to $M$. In particular
+\[
+                        g_2(M)\ \ge\ \beta(M)-1 ,
+\]
+where $\beta(M)$ is Crapo's beta invariant. One has $g_2(M)=0$
+if and only if $M$ is series-parallel.
+\end{corollary}
+\begin{proof}
+Use the connected minor $U_{1,2}$, whose polynomial is $t$.
+The linear coefficient of $g_M$ is $\beta(M)$
+\cite[Proposition~5.26]{Larson}, so $H_M(0)=\beta(M)-1$.
+By Crapo and Brylawski \cite{Crapo,Brylawski}, as recorded in
+\cite[Proposition~6.3]{SpeyerTL}, connected matroids here have
+$\beta\ge1$, with equality exactly for series-parallel
+matroids, whose $g$-polynomial is $t$ by the defining
+normalization.
+\end{proof}
+
+\subsection{Principal extensions}
+The mixed inequality also yields a deletion--contraction bound
+in which both minors occur on the right. Let $N=M\setminus e$,
+$A=M/e$, and suppose $M,N,A$ are connected on at least two
+elements each. Call $M$ a principal extension of $N$ at a flat
+$F$ if, for every $S\subseteq E(N)$,
+\[
+               e\in\cl_M(S)\quad\Longleftrightarrow\quad
+                         F\subseteq\cl_N(S).
+\]
+This includes free extension, by taking $F=E(N)$.
+
+\begin{corollary}\label{cor:principal}
+If $M$ is a principal extension of $N$ as above, then
+\begin{equation}\label{eq:principal}
+                g_M(t)-g_N(t)-g_A(t)\in\zz_{\ge0}[t].
+\end{equation}
+The same conclusion holds if $M^\perp$ is a principal extension
+of $A^\perp$.
+\end{corollary}
+\begin{proof}
+With the notation of the proof of \cref{thm:minor},
+\begin{align*}
+   Z_M(t)-Z_N(t)-t Z_A(t)
+      &= \int_A \big((1+t)R_N-tR_A\big)c_t(V_A)\\
+      &= \int_A R_N c_t(V_N)
+       = \int_N h R_N c_t(V_N).
+\end{align*}
+On a fine cone of $\BF(N)$ every upper level set is a flat.
+Thus the first level at which a prefix spans $e$ is the last
+level needed to contain $F$, so $h|_{\BF(N)}=\alpha_F|_{\BF(N)}$.
+The last integral therefore equals
+$D(N,P_N+\Delta_F;t)-D(N,P_N;t)$, which is nonnegative
+coefficientwise by \cref{cor:simplex}. Reversing coefficients
+gives \eqref{eq:principal}, and the last assertion follows by
+duality.
+\end{proof}
+
+\section{Subdivisions and their face numbers}\label{sec:gfbounds}
+
+By \cref{cor:minorsecond}, a connected matroid $M$ on at least two
+elements contributes at least $t$ to a subdivision, and the excess
+over this minimum turns out to have an interpretation for the
+subdivision as a whole. To state it, write $c(M)$ for the number of
+connected components, suppose throughout this section that $M$ is
+loopless and coloopless on $n\ge2$ elements, and put
+\[
+              H_M(t)=\frac{g_M(t)-t^{c(M)}}{t^{c(M)}(1+t)}.
+\]
+This agrees with the earlier definition in the connected case, and
+for a direct sum of connected matroids $M_j$ we have
+\[
+              1+(1+t)H_M(t)=\prod_j(1+(1+t)H_{M_j}(t)).
+\]
+In particular $H_M\in\zz_{\ge0}[t]$, and by \cref{cor:minorsecond}
+it vanishes exactly when all the $M_j$ are series-parallel.
+
+Now let $\mathcal S$ be any matroid subdivision of $B(M)$ and let
+\[
+          f_{\mathcal S}(t)
+           =\sum_{Q\ {\rm interior}} t^{n-\dim Q}
+           =\sum_i f_i(\mathcal S)t^i .
+\]
+The dimension formula gives $n-\dim Q=c(M_Q)$. Moreover, the
+matroid of an interior cell has no loops or coloops, since each
+hyperplane $x_j=0$ or $x_j=1$ intersects the base polytope in a
+proper face when nonempty, so that $H_{M_Q}$ is defined for every
+such cell.
+
+\begin{proposition}\label{prop:faccount}
+Set $c=c(M)$ and $d=n-c$. Let $\rho_j$ be the rank of the
+boundary map in degree $d-j$ in the relative cellular chain
+complex of $\mathcal S$ modulo the boundary of $B(M)$, over
+any field. Then
+\begin{align}
+  H_M(t)&=\sum_{j\ge0}\rho_j t^j+
+            \sum_{Q\ {\rm interior}}t^{c(M_Q)-c} H_{M_Q}(t),
+                                                  \label{eq:faccount}\\
+  \frac{g_M(t)-f_{\mathcal S}(t)}{t^c(1+t)}
+      &=\sum_{Q\ {\rm interior}}t^{c(M_Q)-c} H_{M_Q}(t).
+                                                  \label{eq:falternating}
+\end{align}
+In particular both right sides have nonnegative integer coefficients.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:falternating} follows by substituting the
+definition of $H_{M_Q}$ in \eqref{eq:gcoval}. For the other
+identity, observe that the relative complex has one-dimensional
+homology in degree $d$ and no homology elsewhere, since the
+underlying pair is a ball and its boundary; rank-nullity in each
+degree therefore gives
+\[
+              f_{\mathcal S}(t)=t^c\Big(1+(1+t)\sum_j\rho_jt^j\Big).
+\]
+Combining the two formulas proves \eqref{eq:faccount}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main:ffull}]
+The uniform formula \cite[Proposition~10.1]{SpeyerK}, also
+\cite[Proposition~9.16]{FerroniSchroeter}, reads
+\[
+                    g_{U_{r,n}}(t)=\sum_i B_i(r,n)t^i.
+\]
+We begin with the individual inequalities. Each connected
+component of an interior cell matroid contributes a polynomial
+with nonnegative coefficients by \cref{main:gfull}, and with
+linear coefficient $\beta\ge1$ by
+\cite[Propositions~5.26 and~5.28]{Larson}, so multiplicativity
+gives $g_{M_Q}(t)\ge t^{c(M_Q)}$ coefficientwise. Summing in
+\eqref{eq:gcoval} then gives $f_i\le B_i(r,n)$.
+
+Suppose next that $f_1=B_1(r,n)$. Then every maximal cell has
+$\beta=1$, since the matroids of the maximal cells are connected
+and their linear coefficients already account for at least $f_1$,
+and hence their matroids are series-parallel by Brylawski's
+criterion \cite[Proposition~6.3]{SpeyerTL}. Conversely, suppose
+all maximal cell matroids are series-parallel. Each interior cell
+is a face of a maximal cell, so by the greedy description of
+faces its matroid is a direct sum of minors of that maximal
+matroid, each component being a connected minor on at least two
+elements. Since such minors of series-parallel matroids are
+again series-parallel, we find $g_{M_Q}(t)=t^{c(M_Q)}$ for every
+interior cell, and \eqref{eq:gcoval} gives simultaneous equality.
+
+Finally \eqref{eq:falternating} for $M=U_{r,n}$ gives
+\eqref{eq:ffull}, using \cref{main:gminor} through the
+nonnegativity of the $H_{M_Q}$.
+\end{proof}
+
+There is also a bound for arbitrary connected matroids of fixed
+rank and size. For a matroid $K$ of rank $r$ on $n$ elements we
+use the corank subdivision of $\Delta(r,n)$, given by the
+heights $r-r_K(S)$ on $r$-subsets $S$; by Speyer's corank
+construction \cite[Lemma~27]{JS}, it is a matroid subdivision
+containing $B(K)$ as a cell.
+
+\begin{corollary}\label{cor:uniformH}
+For every connected $K$ of rank $r$ on $n\ge2$ elements,
+\[
+                \frac{g_{U_{r,n}}(t)-g_K(t)}{t(1+t)}
+                                  \in\zz_{\ge0}[t].
+\]
+Its constant coefficient is strictly positive unless $K$ is
+uniform.
+\end{corollary}
+\begin{proof}
+Since $K$ is connected, $B(K)$ is a maximal cell of the corank
+subdivision, and the first claim follows by applying
+\eqref{eq:faccount} and keeping the summand of this cell.
+Unless $K$ is uniform, there are at least two maximal cells,
+so $\rho_0>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:totalfaces}
+For a tropical linear space associated with a regular matroid
+subdivision of $\Delta(r,n)$, the number $F_i$ of all faces of
+affine dimension $i$ satisfies
+\[
+                 F_i\le
+                   \binom{n-i-1}{r-i}\binom{2n-r-1}{i-1}
+                        \quad(1\le i\le r).
+\]
+\end{corollary}
+\begin{proof}
+As in \cite[Proposition~2.11]{SpeyerTL}, we group the dual cells
+by the set of coloops in their matroids, which have no loops.
+Fix a set of $j$ coloops. After dropping those coordinates,
+the relevant cells are the interior cells of dimension $n-i$
+in the induced subdivision of $\Delta(r-j,n-j)$, obtained
+by restricting to the face where the chosen coordinates are
+one. Since the remaining matroids have no loops or coloops,
+we must have $j\le i-1$, and so by \cref{main:ffull} the count
+is at most
+\[
+       \sum_{j=0}^{i-1}\binom{n}{j} B_{i-j}(r-j,n-j)
+           =\binom{n-i-1}{r-i}\binom{2n-r-1}{i-1},
+\]
+using Vandermonde's identity.
+\end{proof}
+
+\section{Rounding and monotonicity}\label{sec:rounded}
+
+An inclusion of polytopes need not be a Minkowski addition.
+To study inclusions we instead move the supporting hyperplanes
+continuously and record a contribution each time one of them
+sweeps over an integral level. This requires two extensions of
+the chamber calculation: a real support value has to be rounded,
+and even a face of a full-dimensional polytope can collapse in
+the limit.
+
+We keep the matroids and variables of \eqref{eq:manyclasses},
+assume that $A_i$ and $B_j^\perp$ are loopless, and write
+\[
+   W=\prod_i W_{A_i}(t_i)
+            \prod_j\operatorname{Crem}^*W_{B_j^\perp}(u_j),
+   \qquad m=n-1-\sum_i(n-\rk A_i)-\sum_j\rk B_j .
+\]
+Let $R\subset\rr^E$ be a real generalized permutohedron, that is,
+a polytope with the same condition on edge directions as before.
+We require its total $s_R(E)$ to be integral, and normalize this
+total to zero by a lattice translation. For a nonempty proper $F$
+write $D_F$ for the toric divisor of the ray $\rr_{\ge0}\one_F$,
+and set
+\begin{equation}\label{eq:round}
+  \mathcal T(R)=
+    \cO_{X_E}\left(\sum_F\lfloor s_R(F)\rfloor D_F\right),
+  \qquad
+  \D^{\rm rd}_R=(-1)^m\chi\big(X_E,W\,\mathcal T(R)\big).
+\end{equation}
+Another normalization changes the divisor by a principal divisor,
+since translation by $a\in\Lambda$ shifts each floor by $a(F)$.
+For a lattice polytope $P$, write $P'$ for its translate of total
+zero as in \cref{sec:gnegative}. The nef divisor with maximizing
+polytope $-P'$ has coefficients $-s_{P'}(F)$, so the positive
+sign on the floors gives $\mathcal T(P)=\mathcal L_P^{-1}$ and
+$\D^{\rm rd}_P=\D_P$. If $m<0$ the expression is identically
+zero by the degree calculation in \cref{sec:gproducts}.
+
+Call $F$ \emph{active} if it is nonempty and proper, a flat
+of every $A_i$, and $E\setminus F$ is a flat of every
+$B_j^\perp$. As we shall see, these are the only divisors that
+affect the answer. Two polytopes in one comparison always have
+the same total and are normalized by the same translation, and
+\emph{full dimension} always means dimension $n-1$.
+
+\begin{theorem}\label{thm:rounded}
+The following inequalities hold coefficientwise.
+\begin{enumerate}
+\item\label{part:round}
+Let $P$ be a lattice generalized permutohedron of any dimension
+and $R$ of full dimension. If
+\[
+                     |s_R(F)-s_P(F)|<1
+                 \quad\text{for all active $F$},
+\]
+then $\D^{\rm rd}_R\ge0$.
+\item\label{part:unit}
+Let $P\subseteq Q$ be full-dimensional lattice generalized
+permutohedra. If $s_P(F)-s_Q(F)\le 1$ on all active $F$,
+then $\D_Q-\D_P\ge0$.
+\item\label{part:complex}
+Suppose all the matroids are realizable over $\mathbb C$ and
+set every $t_i$ and $u_j$ equal to $t$. For any full-dimensional
+real generalized permutohedra $R\subseteq S$ of the same
+integral total,
+\[
+                        0\le\D^{\rm rd}_R\le\D^{\rm rd}_S .
+\]
+\end{enumerate}
+\end{theorem}
+
+For example, let $N,K$ be connected matroids of the same
+rank on the same set. If
+$0\le r_N(F)-r_K(F)\le1$ on all subsets, part~\ref{part:unit}
+gives
+\[
+       D(A,B(N^\perp);t)\ \ge\ D(A,B(K^\perp);t)
+\]
+for every loopless $A$, by \eqref{eq:Ndualpoly} and the
+formula for $s_{B(N^\perp)}$ there. Part~\ref{part:complex}
+removes the upper bound on the rank difference when $A$
+is realizable over $\mathbb C$.
+
+\subsection{Recession directions in a subdivision}
+Write $\operatorname{rec}\gamma$ for the recession cone of
+a nonempty polyhedron $\gamma$. We will use the following
+elementary identity, in which neither the polyhedron nor its
+cells need be pointed.
+
+\begin{lemma}\label{lem:rec}
+Let $\Omega$ be a pointed closed polyhedral cone and let
+$\gamma$ have a finite polyhedral subdivision. Then
+\[
+ \sum_{\substack{\delta^\circ\subseteq\gamma^\circ\\
+          (\operatorname{rec}\delta)\cap\Omega=\{0\}}}
+        (-1)^{\dim\delta}
+ =(-1)^{\dim\gamma}
+        \one_{\{(\operatorname{rec}\gamma)\cap\Omega=\{0\}\}} .
+\]
+\end{lemma}
+\begin{proof}
+First fix a nonzero vector $v$. We claim
+\[
+   \sum_{\substack{\delta^\circ\subseteq\gamma^\circ\\
+                    v\in\operatorname{rec}\delta}}
+           (-1)^{\dim\delta}
+   =(-1)^{\dim\gamma}\one_{\{v\in\operatorname{rec}\gamma\}} .
+\]
+If $v$ is a recession direction of $\gamma$, the sets
+$(\delta+\rr v)^\circ$ indexed on the left partition
+$(\gamma+\rr v)^\circ$. Indeed, membership means that
+$x+av$ lies in the indicated relative interior for all
+sufficiently large $a$, and eventual membership is unique
+because the subdivision is finite. One can see this also by
+retaining the inequalities whose linear parts vanish on $v$
+and checking the remaining inequalities for large $a$. Since
+adding the line does not change the dimensions, compactly
+supported Euler characteristic now proves the claim in this
+case. Otherwise both sides vanish.
+
+Next take a compact affine section of $\Omega$ meeting each
+nonzero ray once; such a section is obtained at level one
+of a form strictly positive off the origin in $\Omega$.
+Integrate the claim over the section with compactly supported
+Euler characteristic, or equivalently sum over a common
+polyhedral subdivision there. Each nonempty intersection with
+a recession cone is compact and convex, and hence contributes
+one. Subtracting the result from the unrestricted subdivision
+identity gives the formula.
+\end{proof}
+
+\subsection{A barrier with prescribed behavior at infinity}
+\begin{proof}[Proof of \cref{thm:rounded}, part~\ref{part:round}]
+We first observe that $W|_{D_F}=0$ if $F$ is inactive. Indeed,
+the weight of the offending factor vanishes on every cone
+containing this ray, by the description using initial matroids.
+Equivalently, restriction splits the greedy classes over the
+two blocks, with a loop in one of the minors, and a loop gives
+a trivial summand in the quotient class and kills
+$\lambda_{-1}$. Consequently, by the divisor exact sequence,
+a change in the coefficient of an inactive divisor has no
+effect.
+
+Write $s_R(v)=\min_{q\in R}\langle q,v\rangle$ for $v\in V$
+and similarly for $P$, and put $b(v)=s_R(v)-s_P(v)$, so that
+$b(\one_F)=s_R(F)-s_P(F)$. In \eqref{eq:round} we can then
+use the twist
+\[
+            \mathcal L_P^{-1}\left(
+                     -\sum_{b(\one_F)<0}D_F\right).
+\]
+We expand the last correction by inclusion-exclusion.
+Intersections of distinct toric boundary divisors are transverse
+when nonempty, and they are indexed by the braid cones $\rho$
+all of whose rays have negative $b$, with sign
+$(-1)^{\dim\rho}$. This includes the zero cone.
+
+Now apply \cref{lem:manyweights} to $\mathcal L_P^{-1}$ and to
+each $W_{A_i}(t_i)$ and
+$\operatorname{Crem}^*W_{B_j^\perp}(u_j)$ separately, using one
+jointly generic tuple of translations at every $\rho$,
+transverse also for the normal fan of $P$.
+For each nonempty
+intersection $\delta$ in that rule the common recession cone
+is $\rho$, and the inclusion-exclusion sign leaves just
+$(-1)^{\dim\delta}$. Since $b$ is linear on each braid cone,
+the cells retained are exactly those satisfying
+\begin{equation}\label{eq:admissible}
+          b(v)<0\qquad
+             (0\ne v\in\operatorname{rec}\delta).
+\end{equation}
+
+Fix a face $G$ of $P$, of dimension $f$, and a point $p\in G$,
+and let $w$ be the translation used for $\mathcal L_P^{-1}$.
+On $N_G$ one has
+\[
+       b(v)=\min_{q\in R}\langle q-p,v\rangle ,
+\]
+so that $\Omega=\{v\in N_G:b(v)\ge0\}$ is a convex polyhedral
+cone, and it is pointed since $R$ has full dimension. By
+\cref{lem:rec} we can therefore remove the braid subdivision
+of $w+N_G$ in the sum for $G$, because condition
+\eqref{eq:admissible} on each cell is exactly the condition
+imposed there with this $\Omega$. The multiplicity and the sign
+from the line bundle are given by \eqref{eq:weightneg}. We keep
+the fine matroid fans.
+
+In $H=w+\Span N_G$, use the facet slacks $\ell_i$ of
+$w+N_G$. On its relative interior put
+\begin{equation}\label{eq:newbarrier}
+    \varphi(x)=
+    -\log\!\sum_{q\ {\rm vertex\ of}\ R}
+                   a_q\exp\big(-\langle q-p,x-w\rangle\big)
+       +\sum_i\log\ell_i(x),\qquad a_q>0 ,
+\end{equation}
+where an empty sum of logs is zero. The first term has negative
+definite Hessian: its negative Hessian is the covariance form
+of the projected vectors $q-p$ with strictly positive
+probabilities, and their affine span is the whole dual of the
+direction space of $H$. For fixed $x$ the differential varies
+submersively with the $a_q$, since its first term is the mean
+of these vectors with arbitrary positive probabilities.
+The genericity argument in \cref{sec:gmorse} therefore applies.
+Indeed, at a point of an $s$-cell the $s+1$ vanishing equations
+cut out a smooth incidence manifold of codimension $s+1$,
+whose projection to the parameters has measure zero by Sard's
+theorem.
+
+On each cell satisfying \eqref{eq:admissible} and meeting
+$(w+N_G)^\circ$, the function has a unique maximum away
+from the boundary. To check escape to infinity, note that the
+first term differs from $b(x-w)$ by a bounded quantity, and
+that unit limits of unbounded sequences of directions in the
+cell belong to its recession cone. Compactness and
+\eqref{eq:admissible} therefore give linear decay, which
+dominates the logarithmic growth of all slacks, while at a
+finite boundary point a log tends to minus infinity.
+Conversely, on a cell violating \eqref{eq:admissible}, take
+a nonzero recession direction $v$ with $b(v)\ge0$. The
+derivative of the first term along $v$ is strictly larger
+than $b(v)$, since the weighted mean of
+$\langle q-p,v\rangle$ is strictly larger than its minimum,
+and all slacks are nondecreasing along $v$. Such a cell
+therefore has no maximum.
+
+The rest of the maximizing-point proof now applies without
+change. At an interior maximum on an $s$-cell the product of
+the Bergman fans in the quotient star has dimension $m-f-s$
+by transversality.
+The total sign is $(-1)^{m-f-\dim\delta}$, including
+\eqref{eq:weightneg}, and exactly the cones positive for
+$-d\varphi$ occur. Their joint contribution has nonnegative
+coefficients by \cref{lem:localindex}, separately in the
+variables of the factors. This also handles a zero-dimensional
+$H$, since then all factors of a nonempty quotient star have
+dimension zero. Summing proves part~\ref{part:round}.
+\end{proof}
+
+\subsection{Crossing an integral level}
+We now describe how to pass from $R$ to $S$ when $R\subseteq S$
+and both have full dimension. The case $n=1$ is immediate
+throughout. We may perturb both polytopes inwards so that their
+normal fans are the full braid fan, all proper support values
+are nonintegral, and
+\[
+                         s_R(F)>s_S(F)
+                     \quad(\varnothing\ne F\subsetneq E)
+\]
+after perturbation. To see this, choose two small homothetic
+copies $H_1,H_2$ of a strict permutohedron with
+$H_1\subset H_2^\circ\subset H_2\subset R^\circ$,
+and take convex combinations of $R,S$ with $H_1,H_2$
+respectively, using the same sufficiently small positive
+parameter. All proper supports increase a little, preserving
+the floors, and they become strictly supermodular on
+incomparable pairs. These conditions are open in all proper
+support values, since any such strictly supermodular function
+with the given total defines a generalized permutohedron by
+the greedy rule.
+
+Now interpolate the two perturbed polytopes by Minkowski
+convex combinations $R_a$, $0\le a\le1$, along which every
+proper support decreases linearly. The perturbations can be
+taken so that only one support at a time crosses an integer,
+since there are finitely many potential equalities and the
+endpoint coordinates can be perturbed independently.
+
+Suppose $s_{R_a}(F)$ crosses the integer $l$, and write
+$J=E\setminus F$.
+The face minimizing on $\one_F$ is the product of the
+polytopes $R^1,R^2$ on $F,J$ with supports
+\begin{equation}\label{eq:roundface}
+ s_1(U)=s_{R_a}(U)\quad(U\subseteq F),\qquad
+ s_2(V)=s_{R_a}(F\cup V)-l\quad(V\subseteq J),
+\end{equation}
+as follows by taking orders starting with $F$. Both have
+integral totals and are full-dimensional in their respective
+hyperplanes. On $D_F=X_F\times X_J$ one has
+\[
+                 \mathcal T(R_a)|_{D_F}
+                      =\mathcal T(R^1)\boxtimes\mathcal T(R^2).
+\]
+Indeed, translate by a lattice vector making the totals on both
+blocks zero. The coefficient of $D_F$ is now zero, the divisors
+at incomparable sets miss $D_F$, and the other coefficients
+restrict according to \eqref{eq:roundface}; rounding commutes
+with this translation because $l$ is integral.
+
+If $F$ is active, we restrict the factors of $W$ to obtain
+$W^1\boxtimes W^2$. For $A_i$ the new matroids are
+$A_i|F,A_i/F$, by the greedy rule on the star of the ray.
+For a reversed factor with $K=B_j^\perp$ they are $K/J,K|J$,
+both in the reversed orientation, since Cremona takes $D_F$
+to $D_J$. All minors used for the weights are loopless, and
+the new dimensions satisfy $m_1+m_2=m-1$.
+The twist at the wall still has the value from immediately
+before the crossing, and immediately after it loses $D_F$.
+The divisor exact sequence and the product formula for the
+Euler characteristic therefore give the change
+\begin{equation}\label{eq:wall}
+       \D^{\rm rd}_{\rm after}-\D^{\rm rd}_{\rm before}
+        =\begin{cases}
+          \D^{\rm rd}_{R^1}(W^1)\D^{\rm rd}_{R^2}(W^2)
+                               &\text{if $F$ is active},\\
+          0                    &\text{otherwise},
+        \end{cases}
+\end{equation}
+where we indicate in parentheses which weights are to be used.
+
+\begin{proof}[Proof of \cref{thm:rounded}, part~\ref{part:unit}]
+We start with $R=P$ and $S=Q$. Under the assumed bound each active
+crossing occurs arbitrarily close to $a=0$ as the size of the
+perturbations tends to zero. Indeed, for an active set with a
+crossing, the support drops by one before perturbation, and
+the crossing level is $s_P(F)$. Hence both supports in
+\eqref{eq:roundface} are arbitrarily close to those of the two
+factors of the corresponding lattice face of $P$, although the
+latter need not have full dimension. For small enough
+perturbations part~\ref{part:round} thus applies to both
+factors simultaneously at every active crossing. The other
+crossings contribute zero, so summing \eqref{eq:wall} proves
+the assertion.
+\end{proof}
+
+\subsection{A point and a unitary local system}
+For the next argument the variables are all $t$, and the
+matroids are realizable over $\mathbb C$. The same wall formula
+reduces part~\ref{part:complex} to one point in general position.
+
+\begin{lemma}\label{lem:roundhodge}
+Let $x\in\rr^E$ have total zero and $x(F)\notin\zz$ for every
+nonempty proper $F$. If $m\ge0$, then
+\[
+                   \D^{\rm rd}_{\{x\}}(t)
+                       =\sum_{p=0}^m h_p\,t^p(1+t)^{m-p}
+                 \qquad\text{with } h_p\in\zz_{\ge0}.
+\]
+\end{lemma}
+\begin{proof}
+For each factor use a realization of the underlying loopless
+matroid $K$, and its wonderful compactification $Y_i$ in $X_E$,
+pulled back under Cremona for a reversed factor. Translate the
+$Y_i$ independently by general elements of the dense torus.
+This does not change their classes or the classes of the
+translated bundles in ordinary $K$-theory, since the ambient
+bundles have torus equivariant structures.
+
+The compactification before translation and inversion is the
+regular zero locus of a section of $\QQ_K$, and $V_K$ restricts
+to the class of the logarithmic cotangent bundle plus one
+trivial summand \cite[Theorems~7.10 and~8.8]{BEST}. Each $Y_i$
+is smooth and transverse to the toric strata. On every torus
+orbit the translates intersect transversely, by generic
+smoothness applied to the transitive torus action, and there
+are only finitely many orbits. Thus $Y=\bigcap_iY_i$ is empty
+or smooth of dimension $m$, transverse to every toric stratum;
+indeed, the conormal spaces are independent already on the
+tangent space to the orbit. The toric boundary on $Y$ is a
+simple normal crossings divisor $D$, and $U=Y\setminus D$ is
+closed in the torus, hence affine. If the list is empty take
+$Y=X_E$.
+
+Write $\Omega_Y=\Omega^1_Y(\log D)$ and use analogous notation
+for $X_E$ and the $Y_i$. For a transverse intersection the
+logarithmic conormal sequences give
+\[
+        [\Omega_Y]=[\Omega_{X_E}|_Y]-
+                    \sum_i[N^\vee_{Y_i/X_E}|_Y];
+\]
+in fact, ordinary equations cutting out the $Y_i$ can be used as
+local coordinates beside the boundary parameters at every
+point of $Y$. Subtracting the corresponding sequences for the
+individual $Y_i$ shows that $\sum_i[\Omega_{Y_i}|_Y]$ differs
+from $[\Omega_Y]$ by a multiple of the trivial class, since
+$\Omega_{X_E}$ is trivial. For $u=-t/(1+t)$ the operation
+$V\mapsto(1+t)^{\rk V}\lambda_u(V)$ is multiplicative on
+sums and equals one on a trivial bundle. By the Koszul
+resolutions of the regular zero loci, the product of the
+$\lambda_{-1}$ factors gives $[\cO_Y]$. Thus the required
+quantity equals
+\begin{equation}\label{eq:hodgeround}
+      (-1)^m(1+t)^m\chi\big(Y,
+              \mathcal T(\{x\})|_Y\,\lambda_u(\Omega_Y)\big),
+\end{equation}
+and for an empty intersection it is zero.
+
+Use homogeneous torus coordinates $z_i$ and fix $e\in E$.
+The rank-one flat connection
+\[
+                     d+\sum_i x_i\,d\log(z_i/z_e)
+\]
+on $U$ has unitary monodromy. In the trivial meromorphic
+frame its residue along a component over $D_F$ is $x(F)$,
+by the toric order of vanishing and transversality. Its
+canonical extension with residues in $[0,1)$ has underlying
+line bundle $\mathcal T(\{x\})|_Y$, since multiplying the
+frame by a local parameter to the power $-\lfloor x(F)\rfloor$
+subtracts precisely that integer from the residue.
+
+Let $\mathbb L$ be the local system of horizontal sections.
+We claim that its cohomology is concentrated in degree $m$.
+To begin with, at every boundary point the local complement is
+homotopy equivalent to a product of circles with nontrivial
+monodromy on each circle, so that its local cohomology with
+coefficients in $\mathbb L$ vanishes. Thus extension by zero
+agrees with derived direct image and
+$H_c^\bullet(U,\mathbb L)=H^\bullet(U,\mathbb L)$.
+A smooth complex affine $m$-fold has the homotopy type of a
+CW complex of real dimension at most $m$, by Andreotti--Frankel
+\cite[\S7, p.~39]{Milnor}, which gives vanishing above $m$ for
+both $\mathbb L$ and its dual. The same local calculation
+applies to the dual, so Poincar\'e duality with compact
+supports gives vanishing below $m$.
+
+Timmerscheidt's degeneration theorem for unitary systems
+\cite[Theorem~3.4]{Budur} identifies
+\[
+ h^q\big(Y,\Omega_Y^p(\log D)\otimes\mathcal T(\{x\})|_Y\big)
+        = \dim\operatorname{Gr}^p_F H^{p+q}(U,\mathbb L),
+\]
+where $F$ on the right denotes the Hodge filtration.
+Consequently only $q=m-p$ survives in degree $p$, and in
+\eqref{eq:hodgeround} the three signs from $m$, $q$ and $p$
+cancel. This gives the asserted formula with
+$h_p=\dim\operatorname{Gr}^p_F H^m(U,\mathbb L)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:rounded}, part~\ref{part:complex}]
+We induct on $n$, starting with a point when $n=1$.
+First choose a strict perturbation of $R$ as before, and take
+$x$ in its relative interior with all proper partial sums
+nonintegral. Move from $\{x\}$ to the perturbation by
+Minkowski interpolation. Again each proper support decreases
+strictly, and the endpoints may be chosen to avoid simultaneous
+crossings. At every crossing the parameter is positive, so the
+polytope has strict braid fan. The restrictions and contractions
+in \eqref{eq:wall} are still realizable, and by induction both
+factors are nonnegative, so that starting with
+\cref{lem:roundhodge} we obtain $\D^{\rm rd}_R\ge0$. The same
+argument, applied to the segment between the perturbed $R$
+and $S$, proves monotonicity.
+\end{proof}
+
+\subsection{A failure for the Fano plane}
+Rounding a general real support can give a negative answer for
+an abstract matroid, even with a single factor. Let $A$ be
+simple of rank three, and let $0<\theta_i<1$ with
+$\sum_i\theta_i=k\in\zz$, where we suppose that all proper
+nonempty partial sums are nonintegral. Put $x=\theta-k\ee_e$
+for a fixed $e\in E$. With $W=W_A(t)$ one has
+\begin{equation}\label{eq:roundedlines}
+  [t^0]\D^{\rm rd}_{\{x\}}=
+                 \binom{k-1}{2}
+                  -\sum_{L}\binom{\lfloor\theta(L)\rfloor}{2},
+\end{equation}
+where $L$ runs over the rank-two flats. Thus nonnegativity
+of the right side is necessary for complex realizability.
+
+Indeed, ignoring inactive divisors, the twist is
+\[
+       \mathcal L_{\Delta_E}^{-k}
+          \left(\sum_L\lfloor\theta(L)\rfloor D_L\right).
+\]
+The Euler characteristic of the first factor against $A$
+is $\int_A(1+\alpha)^{k-1}=\binom{k-1}{2}$ by
+\cref{lem:mixK} and $\int_A\alpha^2=1$.
+Distinct line divisors are disjoint, and the change from adding
+the $j$th copy of $D_L$ is the Euler characteristic on the
+product for $A|L,A/L$. Since the second matroid has rank one,
+this is a rank-two calculation on the first factor; and in
+rank two the Euler characteristic of a line bundle of
+degree $a$ on the Bergman cycle equals $1+a$, by the
+degree-one part of the substitution in \cref{lem:mixK}.
+
+For the degrees, use
+$\alpha=\sum_{F\ni i}[D_F]$ for any $i\in E$. With $i\notin L$
+all terms meeting $D_L$ come from strict supersets of $L$,
+and so have degree zero on the product. With $i\in L$ the only
+remaining terms are $[D_L]$ and $[D_{\{i\}}]$, the latter
+of degree one on $A|L$. It follows that the normal line of
+$D_L$ has degree $-1$ there. The change is therefore $1-j$,
+which gives \eqref{eq:roundedlines} by summation.
+
+For the Fano matroid take all $\theta_i=5/7$. Each of the
+seven lines contributes one, and the answer is $6-7=-1$.
+Since a sufficiently small full-dimensional real permutohedron
+centered at $x$ has the same floors, this gives the claimed
+failure with the dimension hypothesis in
+part~\ref{part:complex} still in force.
+
+\appendix
+\section{The local calculation in Chow rings}\label{app:gchowlocal}
+
+We prove \cref{lem:localindex} over $\rr$ by means of the Hilbert
+series and Hodge theory of ordinary matroid Chow rings. A change
+of basis in the incidence algebra identifies the local index
+with the Euler characteristic of a signed complex; both the
+complex and the primitive Hodge argument are due to Adiprasito
+and Bj\"orner \cite[\S\S9.3--9.4]{AB}. We give the argument
+here in full, without the comparison with tropical homology.
+
+\subsection{Change of basis}
+Let $K,\Sigma,h,\lambda$ be as in \cref{lem:localindex}.
+We identify a cone $\sigma$ with its set of rays, of cardinality
+$|\sigma|$, and write it as $\sigma^+\sqcup\sigma^-$ according
+to the signs of $\lambda$. Set
+\[
+    A_\sigma=A^*(\operatorname{Star}_\Sigma\sigma)_\rr,\qquad
+    H_\sigma(s)=\sum_k \dim A_\sigma^k\,s^k,
+                  \qquad m_\sigma=h-|\sigma|.
+\]
+The quotient star is a product of Bergman fans
+\cite[Proposition~3.5]{AHK}, so that $A_\sigma$ is a tensor
+product of the Chow rings of the successive minors, which are
+loopless because each block starts at a flat. Its top degree
+is $m_\sigma$, and for $\deg_\sigma$ we take the product degree
+map. Throughout we use the fan presentation, star restrictions
+and degree normalization of \cite[\S\S4--5]{AHK}, together with
+Poincar\'e duality \cite[Theorem~6.19]{AHK}; in particular, a
+squarefree maximal cone monomial has degree one
+\cite[Definition~5.9 and Proposition~5.10]{AHK}.
+
+\begin{lemma}\label{lem:Chowb}
+For $s=t/(1+t)$ one has
+\begin{equation}\label{eq:chowb}
+  \frac{\sum_{\tau\in\Sigma^+_\lambda}(-1)^{h-|\tau|} Q_{K_\tau}(t)}
+       {(1+t)^h}
+      =\sum_{\sigma\in\Sigma}(-1)^{h-|\sigma|}
+                  s^{|\sigma^-|}H_\sigma(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first show that for every loopless $K$ of positive rank
+\begin{equation}\label{eq:chgNBC}
+       \frac{(-u)^{\rk K}\chi_K^{\rm char}(-1/u)}{1+u}
+               =\sum_{\sigma\in\Sigma}u^{|\sigma|}H_\sigma(-u).
+\end{equation}
+Index upper triangular matrices by the flats of $K$, taken in
+a linear extension of inclusion, and let
+$\zeta_x(F,G)=x^{r_K(G)-r_K(F)}$ for $F\subseteq G$, with zero
+entries otherwise; write $\zeta=\zeta_1$. Let $H(F,G)$ be the
+Hilbert series, evaluated at $-u$, of the Chow ring of
+$(K|G)/F$ for $F\subsetneq G$, and complete $H$ to a matrix
+by putting ones on the diagonal and zeros off the intervals.
+The Feichtner--Yuzvinsky formula \cite[Proposition~3.5]{FMSV},
+grouped by the first nonempty flat of a chain in each interval
+(including a possible jump to the top), gives
+\[
+        H=\zeta+B H,\qquad
+   B(F,G)=\sum_{i=1}^{r_K(G)-r_K(F)-1}(-u)^i
+                    \quad(F\subsetneq G),
+\]
+with $B$ zero elsewhere, and thus
+$H=(1+u)(\zeta_{-u}+u\zeta)^{-1}\zeta$.
+In the right side of \eqref{eq:chgNBC} the factors of the star
+correspond to the consecutive strict intervals of the chain,
+including its two ends, so that the sum is the bottom-to-top
+entry of
+\[
+       (H-I)\big(I-u(H-I)\big)^{-1}
+             =\frac{\zeta_{-u}^{-1}\zeta-I}{1+u}.
+\]
+Here the identity follows by writing $H$ as a rational function
+of $\zeta_{-u}^{-1}\zeta$, and the bottom-to-top entry on the
+right is the left side of \eqref{eq:chgNBC}, by M\"obius
+inversion on the flats.
+
+Now put $u=-s$, and apply \eqref{eq:chgNBC} on each successive
+block of $\tau$. By multiplicativity of the characteristic
+polynomial,
+\[
+     (1+t)^{-h} Q_{K_\tau}(t)=
+       (1+u)^{|\tau|}\sum_{\sigma\supseteq\tau}
+                          u^{|\sigma|-|\tau|}H_\sigma(-u).
+\]
+In the sum on the left of \eqref{eq:chowb}, the coefficient
+of $H_\sigma(-u)$ therefore equals
+\[
+    (-1)^h\sum_{\tau\subseteq\sigma^+}
+                    (-1-u)^{|\tau|}u^{|\sigma|-|\tau|}
+       =(-1)^{h-|\sigma|}s^{|\sigma^-|}.
+\]
+This proves the lemma.
+\end{proof}
+
+\subsection{The signed complex}
+Order all the rays once and for all, and write $v_\rho$ for
+the primitive vector of a ray and $x_\rho$ for its Chow class.
+For a one-ray extension $\sigma\subset\eta=\sigma\sqcup\{\rho\}$
+there are two operations
+\[
+             A_\sigma^k\xrightarrow{\ R\ }A_\eta^k,\qquad
+             A_\eta^k\xrightarrow{\ G\ }A_\sigma^{k+1}.
+\]
+Restriction $R$ is onto, since each ray generator of the second
+star lifts to the corresponding generator of the first, and we
+let $G$ be its transpose under the degree pairings. To see that
+$GR$ is multiplication by $x_\rho$ on the first star, we verify
+\[
+       \deg_\sigma(x_\rho u)=\deg_\eta(Ru)
+          \qquad(u\in A_\sigma^{m_\sigma-1}).
+\]
+Since squarefree cone monomials span by
+\cite[Proposition~5.5]{AHK}, it suffices to treat these.
+For such a monomial avoiding $\rho$, both sides equal one on a
+maximal extension and zero on incompatibility. If the monomial
+contains $\rho$, choose a linear form on the first star's
+ambient space equal to one on the primitive generator of $\rho$
+and zero on the other rays of the monomial; such a form exists
+by simpliciality. The corresponding linear relation replaces
+$x_\rho$ in $u$ by a combination of other generators, leaving
+only squarefree terms avoiding $\rho$, and this proves the
+formula. Applying it to products gives $GR=x_\rho$ by duality,
+and surjectivity then gives $RG=R(x_\rho)$ as multiplication
+operators.
+
+Restrictions commute in every square of faces by successive
+quotients, and hence the Gysin maps $G$ commute by
+transposition. For a mixed square, lift the input from a
+one-ray extension through the surjective restriction from the
+common face; both paths then restrict the lift and multiply by
+the class of the removed ray, by the formulas for $GR$ and $RG$.
+If the rays are incompatible, the path through the common
+face vanishes, since one ray class restricts to zero on the
+other star.
+
+Form the bigraded vector space $D$ by placing every $A_\sigma^k$
+once, in bidegree
+\[
+                   p=k+|\sigma^-|,\qquad q=k+|\sigma^+|.
+\]
+Let $d$ act by $R$ when a positive ray is inserted and by $G$
+when a negative ray is removed, summing over these possible
+moves, and give the arrow at $\rho$ the sign $(-1)^a$, where
+$a$ counts the rays preceding $\rho$ in the source cone. The
+commutation rules give $d^2=0$, and $d$ has bidegree $(0,1)$.
+In these terms the right side of \eqref{eq:chowb} is
+\begin{equation}\label{eq:DEuler}
+                 \sum_{p,q}(-1)^{h-p-q}s^p\dim D^{p,q}.
+\end{equation}
+
+Choose a strictly submodular function vanishing at the two
+ends of the Boolean lattice, for instance
+$a(F)=|F|\,|E(K)\setminus F|$, and write $a_\rho$ for its value
+at the flat labeling $\rho$. For small $\epsilon>0$ let
+\[
+      c_\rho=\lambda(v_\rho)+\epsilon a_\rho,\qquad
+      L=\sum_\rho c_\rho x_\rho=\epsilon\sum_\rho a_\rho x_\rho.
+\]
+The second equality is a linear relation in Chow, and $c_\rho$
+has the sign of $\lambda(v_\rho)$. For each star, subtract a
+modular function agreeing with $a$ on the flag and its
+endpoints, obtained by prescribing its sum on each block.
+The difference is still strictly submodular on each interval
+and vanishes at its endpoints, so that $L$ restricts to the sum
+of the ample classes from the successive factors. Hard Lefschetz
+and the Hodge--Riemann relations hold on the factors by
+\cite[Theorem~8.8]{AHK}, and on their tensor product with this
+sum by \cite[Proposition~7.7]{AHK}.
+
+Reverse each arrow of $d$, taking its degree transpose with
+the same sign and multiplying by $c_\rho$; the sum $\delta$ of
+the reversed arrows has bidegree $(1,0)$. The two compositions
+across a fixed ray, and cancellation across distinct rays, give
+\begin{equation}\label{eq:gnull}
+                      d\delta+\delta d=L.
+\end{equation}
+Both operators commute with $L$ by the projection formula.
+
+\subsection{The primitive estimate}
+Use the total grading $j=p+q-h=2k-m_\sigma$ on $D$, and
+write $P_j=\ker(L^{1-j}|_{D_j})$ for $j\le0$, with $P_j=0$
+otherwise. On $P_j$ write
+\[
+              d=a+Lb,\qquad \delta=c+Le ,
+\]
+where $a,c$ take values in $P_{j+1}$ and $b,e$ in $P_{j-1}$;
+indeed, on $D_{j+1}$ the kernel of $L^{1-j}$ is the sum of
+these first two primitive levels, by Lefschetz decomposition.
+Projection of $d^2=0$ gives $a^2=0$.
+
+On the primitive part of $A_\sigma^k$ take the inner product
+\[
+     (u,v)=w_{\sigma,k}\deg_\sigma(u L^{-j}v),\qquad
+     w_{\sigma,k}=(-1)^k
+        \frac{\prod_{\rho\in\sigma^+} c_\rho}
+             {\prod_{\rho\in\sigma^-}(-c_\rho)},
+\]
+and declare different summands orthogonal. Positivity is
+exactly the Hodge--Riemann sign. For an arrow of $d$ from
+$A_\sigma^k$ to $A_\eta^{k'}$ across $\rho$, one has
+$w_{\eta,k'}=c_\rho w_{\sigma,k}$, for both possible directions.
+It follows that
+\[
+                              a^*=e,\qquad b^*=-c .
+\]
+Indeed, for $u\in P_j$ and $v\in P_{j+1}$, $j<0$, transpose
+the arrow in the weighted degree pairing of $du$ with
+$L^{-j-1}v$. On the first side $Lb u$ pairs to zero by
+primitivity of $v$, and on the second $L^{-j-1}c v=0$, leaving
+$(au,v)=(u,ev)$. For $v\in P_{j-1}$ transpose instead in the
+pairing of $du$ with $L^{-j}v$. Here the $au$ term vanishes
+after multiplication by $L^{-j}$, and the $Le v$ term pairs to
+zero by primitivity of $u$, while $bu$ lies in Chow degree
+$k'-1$ in the target, which changes the weight by a sign.
+
+For $j<0$ take the $LP_j$ component of \eqref{eq:gnull} on
+$P_j$ and cancel $L$, which is injective on $D_j$. This gives
+\[
+              aa^*+a^*a=I+bb^*+b^*b .
+\]
+A vector killed by both $a$ and $a^*$ is therefore zero, and
+so the primitive complex is exact in degrees $j<0$.
+Now suppose that $dx=0$ in such a degree, and write $x=u+Lv$
+in its Lefschetz decomposition. Since $au=0$, there is a
+primitive $z$ with $u=az$, and hence $x-dz=Ly$ for some $y$.
+Then $Ldy=0$ implies $dy=0$ by injectivity in degree $j-1$,
+and equation \eqref{eq:gnull} gives $x=d(z+\delta y)$.
+
+Finally, $-\lambda$ interchanges the two sets of rays, and
+the degree pairings identify $D^{p,q}$ with the dual of the
+opposite complex in bidegree $(h-p,h-q)$, with transposed
+differentials. Vanishing for $j>0$ thus follows from that for
+$j<0$, and Euler--Poincar\'e reduces \eqref{eq:DEuler} to
+$\sum_{p=0}^h b_p(\lambda)s^p$, where
+\[
+ b_p(\lambda)=\dim H^{h-p}(D^{p,\bullet},d)\in\zz_{\ge0},
+ \qquad b_p(\lambda)=b_{h-p}(-\lambda).
+\]
+Multiplying \eqref{eq:chowb} by $(1+t)^h$ and using
+$s=t/(1+t)$ proves \eqref{eq:localindex} and completes the
+proof of \cref{lem:localindex}.\qed
+
+\clearpage
+
+\begin{thebibliography}{BEST}
+\raggedright
+\bibitem[AB]{AB}
+K.~Adiprasito and A.~Bj\"orner,
+\emph{Morse theory and Lefschetz properties on smooth tropical varieties},
+\href{https://arxiv.org/pdf/1401.7301v10}{arXiv:1401.7301v10},
+9 December 2026.
+
+\bibitem[AHK]{AHK}
+K.~Adiprasito, J.~Huh and E.~Katz,
+\emph{Hodge theory for combinatorial geometries},
+Ann. of Math. (2) \textbf{188} (2018), 381--452.
+\arx{1511.02888v2}.
+
+\bibitem[BEST]{BEST}
+A.~Berget, C.~Eur, H.~Spink and D.~Tseng,
+\emph{Tautological classes of matroids},
+Invent. Math. \textbf{233} (2023), 951--1039.
+\arx{2103.08021v4}.
+
+\bibitem[BF]{BF}
+A.~Berget and A.~Fink,
+\emph{The external activity complex of a pair of matroids},
+\arx{2412.11759v2}, 2025.
+
+\bibitem[Br]{Brylawski}
+T.~H.~Brylawski,
+\emph{A combinatorial model for series-parallel networks},
+Trans. Amer. Math. Soc. \textbf{154} (1971), 1--22.
+\doi{10.1090/S0002-9947-1971-0288039-7}.
+
+\bibitem[Bu]{Budur}
+N.~Budur,
+\emph{Hodge spectrum of hyperplane arrangements},
+\arx{0809.3443v2}, 2008.
+
+\bibitem[Cr]{Crapo}
+H.~H.~Crapo,
+\emph{A higher invariant for matroids},
+J. Combin. Theory \textbf{2} (1967), 406--417.
+
+\bibitem[EFL]{EFL}
+C.~Eur, A.~Fink and M.~Larson,
+\emph{Vanishing theorems for combinatorial geometries},
+\arx{2510.05207v2}, 2026.
+
+\bibitem[Fe]{Ferroni}
+L.~Ferroni,
+\emph{Schubert matroids, Delannoy paths, and Speyer's invariant},
+Combin. Theory \textbf{3} (2023), no.~3, Paper 13.
+\arx{2311.01397v1}.
+
+\bibitem[FMSV]{FMSV}
+L.~Ferroni, J.~P.~Matherne, M.~Stevens and L.~Vecchi,
+\emph{Hilbert--Poincar\'e series of matroid Chow rings and
+intersection cohomology},
+Adv. Math. \textbf{449} (2024), Paper 109733.
+\arx{2212.03190v3}.
+
+\bibitem[FSch]{FerroniSchroeter}
+L.~Ferroni and B.~Schr\"oter,
+\emph{Valuative invariants for large classes of matroids},
+J. Lond. Math. Soc. (2) \textbf{110} (2024), no.~3, e12984.
+\arx{2208.04893v4}.
+
+\bibitem[FSS]{FSS}
+A.~Fink, K.~Shaw and D.~E.~Speyer,
+\emph{The omega invariant of a matroid},
+revised preprint, \arx{2411.19521v2}, 25 March 2026.
+
+\bibitem[FS]{FS}
+A.~Fink and D.~E.~Speyer,
+\emph{K-classes for matroids and equivariant localization},
+Duke Math. J. \textbf{161} (2012), 2699--2723.
+\arx{1004.2403v2}.
+
+\bibitem[FuS]{FultonSturmfels}
+W.~Fulton and B.~Sturmfels,
+\emph{Intersection theory on toric varieties},
+Topology \textbf{36} (1997), 335--353.
+\arx{alg-geom/9403002v1}.
+
+\bibitem[GX]{GX}
+A.~L.~L.~Gao and M.~H.~Y.~Xie,
+\emph{Nonnegativity of the g-polynomial of split matroids},
+\arx{2609.35550v1}, 2026.
+
+\bibitem[JS]{JS}
+M.~Joswig and B.~Schr\"oter,
+\emph{Matroids from hypersimplex splits},
+J. Combin. Theory Ser.~A \textbf{151} (2017), 254--284.
+\arx{1607.06291v3}.
+
+\bibitem[La]{Larson}
+M.~Larson,
+\emph{On some aspects of K-theoretic positivity},
+\href{https://mattlarson2399.github.io/Papers/Kpositivity.pdf}{lecture notes},
+5 May 2026.
+
+\bibitem[Mi]{Milnor}
+J.~Milnor, \emph{Morse Theory},
+Annals of Mathematics Studies \textbf{51},
+Princeton University Press, 1963.
+
+\bibitem[Ox]{Oxley}
+J.~Oxley, \emph{Matroid Theory}, second ed.,
+Oxford Graduate Texts in Mathematics \textbf{21},
+Oxford University Press, 2011.
+
+\bibitem[Sc]{Schrijver}
+A.~Schrijver,
+\emph{Combinatorial Optimization. Polyhedra and Efficiency},
+Algorithms and Combinatorics \textbf{24}, Springer, 2003.
+
+\bibitem[Sp1]{SpeyerTL}
+D.~E.~Speyer,
+\emph{Tropical linear spaces},
+SIAM J. Discrete Math. \textbf{22} (2008), 1527--1558.
+\arx{math/0410455v1}.
+
+\bibitem[Sp2]{SpeyerK}
+D.~E.~Speyer,
+\emph{A matroid invariant via the K-theory of the Grassmannian},
+Adv. Math. \textbf{221} (2009), 882--913.
+\arx{math/0603551v1}.
+
+\bibitem[W1]{WangK}
+Y.~Wang,
+\emph{Grothendieck weights on permutohedral varieties and matroids},
+\arx{2605.09762v4}, 2026.
+
+\bibitem[W2]{WangP}
+Y.~Wang,
+\emph{g-positivity for paving matroids},
+\arx{2609.30597v1}, 2026.
+
+\bibitem[W3]{WangG}
+Y.~Wang,
+\emph{Grothendieck weights and K-theoretic positivity for matroids},
+\arx{2608.09844v2}, 2026.
+
+\bibitem[Zh]{Zharkov}
+I.~Zharkov,
+\emph{The Orlik--Solomon algebra and the Bergman fan of a matroid},
+\arx{1209.1651v2}, 2013.
+\end{thebibliography}
+\end{document}
