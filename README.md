@@ -1,3 +1,5 @@
+> **This project has moved to [agupta/math/speyer-g-positivity](https://github.com/agupta/math/tree/main/speyer-g-positivity).** Please use that directory for current files and [agupta/math](https://github.com/agupta/math/issues) for new issues. This copy preserves earlier citations and file links.
+
 # Pointed chambers, Speyer's polynomial and the tropical $f$-vector conjecture
 
 Anish Gupta
